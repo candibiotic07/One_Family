@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Smith Family - Welcome Home</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Welcome to the Smith Family website - our digital home for sharing memories, stories, and staying connected.">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Course</a></li>
+            <li><a href="gallery.html">Projects</a></li>
+            <li><a href="family-tree.html">Lessons</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <h1>Welcome to the Coding Course!</h1>
+        
+        <div class="hero-image">
+            <img src="images/family-photo.jpg" alt="The Smith Family" width="600" height="400">
+            <p><em>Our beautiful family photo from last summer</em></p>
+        </div>
+        
+        <div class="content-section">
+            <h2>About Our Family</h2>
+            <p>Welcome to our little corner of the internet! We're the Smith family, and we love sharing our adventures, memories, and milestones with friends and family around the world.</p>
+            
+            <p>This website is our digital family album and gathering place. Here you'll find stories about our adventures, photos from our travels, and ways to stay in touch with us.</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>What You'll Find Here</h2>
+            <ul>
+                <li><strong>About Our Family:</strong> Learn about each family member and our story</li>
+                <li><strong>Photo Gallery:</strong> See pictures from our adventures and everyday moments</li>
+                <li><strong>Family Tree:</strong> Explore our family history and connections</li>
+                <li><strong>Contact Us:</strong> Get in touch and stay connected</li>
+            </ul>
+        </div>
+
+        <!-- Interactive Elements -->
+        <div class="content-section">
+            <h2>Interactive Features</h2>
+            <div class="interactive-buttons">
+                <button onclick="showWelcomeMessage()">👋 Say Hello</button>
+                <button onclick="showFamilyStats()">📊 Family Stats</button>
+                <button onclick="showRandomFact()">🎲 Random Family Fact</button>
+                <button onclick="toggleTheme()">🌙 Toggle Theme</button>
+            </div>
+            
+            <div id="message-display" class="message-box" style="display: none;">
+                <p id="message-text"></p>
+            </div>
+            
+            <div id="stats-display" class="stats-container" style="display: none;">
+                <div class="stat-item">
+                    <div class="stat-value" id="family-count">4</div>
+                    <div class="stat-label">Family Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="visit-count">0</div>
+                    <div class="stat-label">Site Visits</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="days-since">365</div>
+                    <div class="stat-label">Days Since Launch</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>Latest News</h2>
+            <p><strong>December 2024:</strong> We just got back from an amazing family vacation to the mountains! Check out our <a href="gallery.html">photo gallery</a> for pictures.</p>
+            <p><strong>November 2024:</strong> Little Sarah just learned to ride her bike without training wheels!</p>
+            <p><strong>October 2024:</strong> Our family website is now live on the internet! We're excited to share our adventures with everyone.</p>
+        </div>
+        
+        <p>Thanks for visiting our family website. We hope you enjoy getting to know us better!</p>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Coding Course. Learn to code step by step!</p>
+        <p><small>Last updated: December 2024 | <a href="site-check.html" style="color: #8fbc8f;">Site Check</a></small></p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html> 

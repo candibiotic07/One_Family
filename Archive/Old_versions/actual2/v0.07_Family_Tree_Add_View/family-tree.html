@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree - Johnson Family Website</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="family-tree.js"></script>
+</head>
+<body>
+    <nav>
+        <h2>Explore Our Website</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Our Family</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="family-tree.html">Family Tree</a></li>
+        </ul>
+    </nav>
+    
+    <header>
+        <h1>The Johnson Family Tree</h1>
+        <p>Discover our family connections and manage family members</p>
+    </header>
+    
+    <main>
+        <!-- Add Member Button -->
+        <section class="add-member-controls">
+            <button id="toggle-form-btn" class="primary-button">Add Family Member</button>
+        </section>
+        
+        <!-- Add Member Form (Initially Hidden) -->
+        <section id="add-member-section" class="add-member-form" style="display: none;">
+            <h2>Add New Family Member</h2>
+            <form id="add-member-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="e.g., John Smith">
+                </div>
+                
+                <div class="form-group">
+                    <label for="relationship">Relationship *</label>
+                    <input type="text" id="relationship" name="relationship" required placeholder="e.g., Cousin, Uncle, Friend">
+                </div>
+                
+                <div class="form-group">
+                    <label for="generation">Generation</label>
+                    <select id="generation" name="generation" required>
+                        <option value="grandparents">Grandparents</option>
+                        <option value="parents">Parents</option>
+                        <option value="children" selected>Children</option>
+                        <option value="extended">Extended Family</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="details">Details</label>
+                    <input type="text" id="details" name="details" placeholder="e.g., Born: 1990 | Occupation: Teacher">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3" placeholder="Tell us something special about this person..."></textarea>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="primary-button">Add to Family Tree</button>
+                    <button type="reset" class="secondary-button">Clear Form</button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Instructions -->
+        <section class="tree-intro">
+            <h2>Interactive Family Tree</h2>
+            <p>
+                🎉 <strong>Your family tree is now interactive!</strong> You can add new family members using the form above. 
+                All additions are automatically saved to your browser and will remain when you visit again. 
+                Custom family members can be removed, but core family members are permanent.
+            </p>
+        </section>
+        
+        <!-- Family Tree Structure -->
+        <section class="family-tree">
+            <!-- Parents Generation -->
+            <div class="generation">
+                <h3>Parents</h3>
+                <div class="generation-members" data-generation="parents">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Children Generation -->
+            <div class="generation">
+                <h3>Children</h3>
+                <div class="generation-members" data-generation="children">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Grandparents Generation -->
+            <div class="generation">
+                <h3>Grandparents</h3>
+                <div class="generation-members" data-generation="grandparents">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Extended Family -->
+            <div class="generation">
+                <h3>Extended Family</h3>
+                <div class="generation-members" data-generation="extended">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Family Statistics -->
+        <section class="family-stats">
+            <h2>Family Tree Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Total Family Members</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Generations</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Memories Created</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">❤️</span>
+                    <span class="stat-label">Love Shared</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 The Johnson Family. Made with love and HTML!</p>
+    </footer>
+</body>
+</html> 

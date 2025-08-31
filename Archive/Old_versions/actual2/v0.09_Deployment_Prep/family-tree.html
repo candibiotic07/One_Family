@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree - The Smith Family</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Explore the Smith family tree - add, edit, and view family members in our interactive family tree.">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Our Family</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="family-tree.html">Family Tree</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <h1>Our Family Tree</h1>
+        <p>Explore our family connections and add new members to keep our tree growing!</p>
+
+        <!-- Tree Controls -->
+        <div class="tree-controls">
+            <button onclick="addFamilyMember()" class="primary-button">➕ Add Family Member</button>
+            <button onclick="showAllMembers()" class="secondary-button">👥 View All Members</button>
+            <button onclick="exportFamilyData()" class="secondary-button">💾 Export Data</button>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-value" id="total-members">4</div>
+                    <div class="stat-label">Total Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="total-generations">3</div>
+                    <div class="stat-label">Generations</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Tree Display -->
+        <div class="family-tree">
+            <div id="family-tree-container">
+                <!-- Family members will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Add/Edit Member Modal -->
+        <div id="member-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="modal-title">Add Family Member</h2>
+                
+                <form id="member-form" onsubmit="saveFamilyMember(event)">
+                    <div class="form-group">
+                        <label for="member-name">Full Name:</label>
+                        <input type="text" id="member-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="member-relationship">Relationship:</label>
+                        <select id="member-relationship" required>
+                            <option value="">Select relationship...</option>
+                            <option value="Parent">Parent</option>
+                            <option value="Child">Child</option>
+                            <option value="Spouse">Spouse</option>
+                            <option value="Sibling">Sibling</option>
+                            <option value="Grandparent">Grandparent</option>
+                            <option value="Grandchild">Grandchild</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="member-birth-year">Birth Year:</label>
+                        <input type="number" id="member-birth-year" min="1900" max="2024">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="member-details">Additional Details:</label>
+                        <textarea id="member-details" rows="3" placeholder="Occupation, hobbies, fun facts..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="primary-button">💾 Save Member</button>
+                        <button type="button" onclick="closeModal()" class="secondary-button">❌ Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Message Display -->
+        <div id="message-display" class="message" style="display: none;">
+            <p id="message-text"></p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 The Smith Family. Made with ❤️ and lots of learning!</p>
+        <p><small>Family data is stored locally in your browser</small></p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="family-tree.js"></script>
+</body>
+</html> 

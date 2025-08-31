@@ -1,0 +1,22 @@
+/* =============================================================================
+   V0.01 - BASIC HTML STRUCTURE (Learning Goal: HTML Fundamentals)
+   ============================================================================= */
+
+/* 
+   LEARNING OBJECTIVES:
+   - Understand HTML document structure (DOCTYPE, html, head, body)
+   - Learn semantic HTML elements (header, main, footer)
+   - Practice using headings hierarchy (h1, h2, h3)
+   - Understand paragraph and button elements
+   
+   This version has NO STYLING - shows pure HTML structure
+*/
+
+/* Basic reset to remove browser defaults - this shows HTML in its natural form */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* That's it! No additional styling to focus on HTML structure learning */ 

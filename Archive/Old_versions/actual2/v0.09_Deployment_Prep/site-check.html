@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Check - Smith Family Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f9f7f4;
+        }
+        .check-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #4a7c59;
+        }
+        .check-item a {
+            color: #4a7c59;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .check-item a:hover {
+            text-decoration: underline;
+        }
+        .feature-test {
+            background-color: #f0f8f0;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .success-box {
+            background-color: #e8f5e8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌐 Pre-Deployment Site Check</h1>
+    <p>Click each link to verify your site is ready for deployment:</p>
+    
+    <div class="check-item">
+        <strong>Homepage:</strong> <a href="index.html" target="_blank">Open index.html</a>
+        <br><small>Should show welcome message and working JavaScript buttons</small>
+    </div>
+    
+    <div class="check-item">
+        <strong>About Page:</strong> <a href="about.html" target="_blank">Open about.html</a>
+        <br><small>Should display family information and member cards</small>
+    </div>
+    
+    <div class="check-item">
+        <strong>Contact Page:</strong> <a href="contact.html" target="_blank">Open contact.html</a>
+        <br><small>Should show contact info with working mailto links</small>
+    </div>
+    
+    <div class="check-item">
+        <strong>Photo Gallery:</strong> <a href="gallery.html" target="_blank">Open gallery.html</a>
+        <br><small>Should display photo grid with hover effects</small>
+    </div>
+    
+    <div class="check-item">
+        <strong>Family Tree:</strong> <a href="family-tree.html" target="_blank">Open family-tree.html</a>
+        <br><small>Should show interactive tree with add/edit/delete functionality</small>
+    </div>
+    
+    <div class="feature-test">
+        <h3>✅ Features to Test:</h3>
+        <ul>
+            <li>Navigation menu works on all pages</li>
+            <li>Homepage JavaScript buttons respond</li>
+            <li>Family tree add/edit/delete functions work</li>
+            <li>Photo gallery images load and have hover effects</li>
+            <li>All styling appears correctly</li>
+            <li>Site looks good on mobile (resize browser window)</li>
+        </ul>
+    </div>
+
+    <div class="warning-box">
+        <h3>⚠️ Common Issues to Check:</h3>
+        <ul>
+            <li>All images are in the <code>images/</code> folder</li>
+            <li>Image file names match exactly (case-sensitive)</li>
+            <li>No broken links or missing pages</li>
+            <li>JavaScript console shows no errors (press F12)</li>
+            <li>LocalStorage functionality works</li>
+        </ul>
+    </div>
+
+    <div class="feature-test">
+        <h3>📱 Mobile Testing:</h3>
+        <p>Test your site on different screen sizes:</p>
+        <ul>
+            <li>Desktop (1200px+): Full layout with all features</li>
+            <li>Tablet (768px-1199px): Responsive grid layouts</li>
+            <li>Mobile (320px-767px): Stacked layout, touch-friendly buttons</li>
+        </ul>
+        <p><strong>How to test:</strong> Resize your browser window or use browser developer tools (F12 → Device Toolbar)</p>
+    </div>
+
+    <div class="feature-test">
+        <h3>🔍 Performance Check:</h3>
+        <ul>
+            <li>Pages load quickly (under 3 seconds)</li>
+            <li>Images are optimized (not too large)</li>
+            <li>No unnecessary files included</li>
+            <li>CSS and JavaScript load properly</li>
+        </ul>
+    </div>
+    
+    <div class="success-box">
+        <h3>🚀 Ready for Deployment!</h3>
+        <p>If all the above links work correctly and features function properly, your site is ready to go live on Vercel!</p>
+        
+        <h4>Next Steps:</h4>
+        <ol>
+            <li>Create a free Vercel account at <a href="https://vercel.com" target="_blank">vercel.com</a></li>
+            <li>Upload your project folder</li>
+            <li>Deploy with one click</li>
+            <li>Share your live website URL with family and friends!</li>
+        </ol>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="index.html" style="color: #4a7c59; text-decoration: none; font-weight: bold;">← Back to Homepage</a>
+    </div>
+</body>
+</html> 

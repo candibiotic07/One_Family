@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Our Family Website</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <!-- Navigation menu -->
+    <nav>
+        <h2>Explore Our Website</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Course</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="gallery.html">Projects</a></li>
+            <li><a href="family-tree.html">Lessons</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main header with family name and welcome message -->
+    <header>
+        <h1>Welcome to the Coding Course</h1>
+        <p>Learn programming from scratch with interactive projects and exercises.</p>
+    </header>
+    
+    <!-- Main content area with interactive elements -->
+    <main>
+        <!-- Family photo section with interactive elements -->
+        <section>
+            <h2>Course Introduction</h2>
+            <!-- Image placeholder - will be replaced with actual course content later -->
+            <img src="course-preview.jpg" alt="Course preview and examples" width="400">
+            <p id="family-description">This is where we'll showcase our comprehensive coding curriculum!</p>
+            
+            <!-- Interactive buttons -->
+            <div class="interactive-buttons">
+                <button id="change-message-btn">Tell us more about your family!</button>
+                <button id="fun-fact-btn">Share a fun family fact</button>
+                <button id="reset-btn">Reset messages</button>
+            </div>
+        </section>
+        
+        <!-- Family stats section -->
+        <section>
+            <h2>Family Statistics</h2>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-label">Years together:</span>
+                    <span id="years-together" class="stat-value">26</span>
+                    <button id="celebrate-btn">🎉 Celebrate!</button>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Family members:</span>
+                    <span id="family-count" class="stat-value">4</span>
+                    <button id="count-btn">Count again!</button>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Pets:</span>
+                    <span id="pet-count" class="stat-value">2</span>
+                    <button id="pet-btn">Meet our pets!</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Daily message section -->
+        <section>
+            <h2>Today's Family Message</h2>
+            <div id="daily-message" class="message-box">
+                Welcome to our family website! Click the button below to get today's special message.
+            </div>
+            <button id="daily-message-btn">Get Today's Message</button>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Coding Course. Learn to code step by step!</p>
+    </footer>
+</body>
+</html> 

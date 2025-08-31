@@ -1,0 +1,42 @@
+{
+  "name": "family-website",
+  "version": "0.14.0",
+  "description": "A progressive learning family website with authentication, recommendations, family tree, and photo gallery features",
+  "main": "index_v0.14.html",
+  "scripts": {
+    "dev": "npx live-server --port=3000 --entry-file=index_v0.14.html",
+    "start": "npx live-server --port=3000 --entry-file=index_v0.14.html",
+    "build": "echo 'Static site - no build process needed'",
+    "deploy": "vercel --prod",
+    "preview": "vercel"
+  },
+  "keywords": [
+    "family",
+    "website",
+    "family-tree",
+    "recommendations",
+    "photo-gallery",
+    "html",
+    "css",
+    "javascript",
+    "static-site"
+  ],
+  "author": "Family Website Student",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/family-website.git"
+  },
+  "homepage": "https://your-family-website.vercel.app",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+} 

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Website - Recommendations</title>
+    <link rel="stylesheet" href="style_v0.11.css">
+</head>
+<body>
+    <!-- Main Landing Page Container -->
+    <div class="container" id="landingPage">
+        <header>
+            <div class="logo">
+                <img src="images/LPlogo.svg" alt="Family Website Logo" style="height: 20px; margin-right: 5px;">
+                <span><span class="logo-creative">CREATIVE </span><span class="logo-family">FAMILY</span></span>
+            </div>
+            <nav class="header-nav">
+                <button class="btn-contact" onclick="openContactModal()">Contact Us</button>
+                <img src="images/Loginlogo.svg" alt="Login" class="btn-member-login" width="48" height="48" style="cursor: pointer;" onclick="openLoginModal()">
+            </nav>
+        </header>
+        
+        <main class="hero-section">
+            <div class="hero-content">
+                <h1>WELCOME</h1>
+                <p>One stop for families to collaborate and share family pride and values with their beloved ones!</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-signup" onclick="openSignupModal()">Sign Up</button>
+                    <button class="btn-login" onclick="openLoginModal()">Login</button>
+                </div>
+            </div>
+            
+
+            
+            <!-- Decorative elements -->
+            <div class="hero-decoration">
+                <div class="decoration-circle circle-1"></div>
+                <div class="decoration-circle circle-2"></div>
+                <div class="decoration-circle circle-3"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main App Container (shows after login with persistent header) -->
+    <div class="app-container" id="appContainer" style="display: none;">
+        <header>
+            <div class="logo">
+                <img src="images/LPlogo.svg" alt="Family Website Logo" style="height: 20px; margin-right: 5px;">
+                <span><span class="logo-creative">CREATIVE </span><span class="logo-family">FAMILY</span></span>
+            </div>
+            <nav class="header-nav">
+                <a href="#" onclick="showPage('homePage')" id="nav-home">Home</a>
+                <a href="#" onclick="showPage('aboutPage')" id="nav-about">About Us</a>
+                
+                <!-- Services Dropdown -->
+                <div class="services-dropdown">
+                    <a href="#" onclick="toggleServicesDropdown(event)" class="services-link" id="nav-services">
+                        Services <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content" id="servicesDropdown">
+                        <a href="#" onclick="showServicePage('familyTreePage')">Family Tree</a>
+                        <a href="#" onclick="showServicePage('homeServicesPage')">Home Services</a>
+                        <a href="#" onclick="showServicePage('restaurantsPage')">Restaurants</a>
+                        <a href="#" onclick="showServicePage('healthcarePage')">Healthcare</a>
+                        <a href="#" onclick="showServicePage('educationPage')">Education</a>
+                        <a href="#" onclick="showServicePage('financePage')">Finance</a>
+                        <a href="#" onclick="showServicePage('realEstatePage')">Real Estate</a>
+                        <a href="#" onclick="showServicePage('shoppingPage')">Shopping</a>
+                        <a href="#" onclick="showServicePage('miscellaneousPage')">Miscellaneous</a>
+                    </div>
+                </div>
+                
+                <button class="btn-contact" onclick="openContactModal()">Contact Us</button>
+                
+                <!-- User Menu with Loginlogo.svg -->
+                <div class="user-menu-dropdown">
+                    <img src="images/Loginlogo.svg" alt="User Menu" class="user-menu-logo" width="48" height="48" style="cursor: pointer;" onclick="toggleUserDropdown(event)">
+                    <div class="user-dropdown" id="userDropdown">
+                        <button class="btn-logout" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <!-- Dynamic Main Content Area -->
+        <main id="mainContent">
+            <!-- Content will be dynamically loaded here -->
+        </main>
+    </div>
+
+    <!-- Login Modal (Hidden by default) -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back!</h2>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" name="email" placeholder="Email" required>
+                    <label for="loginEmail">Email</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" id="loginPassword" name="password" placeholder="Password" required>
+                    <label for="loginPassword">Password</label>
+                </div>
+                
+                <button type="submit" class="btn-submit">Login</button>
+                
+                <p class="switch-form">
+                    Don't have an account? 
+                    <a href="#" onclick="switchToSignup()">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal (Hidden by default) -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join Our Family!</h2>
+                <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            </div>
+            <form class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <input type="text" id="signupName" name="name" placeholder="Full Name" required>
+                    <label for="signupName">Full Name</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" id="signupEmail" name="email" placeholder="Email" required>
+                    <label for="signupEmail">Email</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" id="signupPassword" name="password" placeholder="Password" required>
+                    <label for="signupPassword">Password</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required>
+                    <label for="confirmPassword">Confirm Password</label>
+                </div>
+                
+                <button type="submit" class="btn-submit">Sign Up</button>
+                
+                <p class="switch-form">
+                    Already have an account? 
+                    <a href="#" onclick="switchToLogin()">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Recommendation Modal -->
+    <div class="modal" id="addRecommendationModal">
+        <div class="modal-content recommendation-modal">
+            <div class="modal-header">
+                <h2>Add New Recommendation</h2>
+                <span class="close" onclick="closeModal('addRecommendationModal')">&times;</span>
+            </div>
+            <form class="recommendation-form" id="recommendationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recName">Name/Title:</label>
+                        <input type="text" id="recName" name="name" placeholder="e.g., Mario's Italian Restaurant" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recCategory">Category:</label>
+                        <select id="recCategory" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="restaurants">🍽️ Restaurants</option>
+                            <option value="education">🎓 Education</option>
+                            <option value="healthcare">🏥 Healthcare</option>
+                            <option value="services">🛠️ Services</option>
+                            <option value="entertainment">🎪 Entertainment</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recRating">Rating:</label>
+                        <select id="recRating" name="rating" required>
+                            <option value="">Rate it</option>
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                            <option value="3">⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Fair</option>
+                            <option value="1">⭐ Poor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recLocation">Location:</label>
+                        <input type="text" id="recLocation" name="location" placeholder="e.g., 123 Main St, City" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recDescription">Description:</label>
+                    <textarea id="recDescription" name="description" rows="4" placeholder="Tell us why you recommend this place..." required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recContact">Contact Info (optional):</label>
+                        <input type="text" id="recContact" name="contact" placeholder="Phone number or website">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recPrice">Price Range (optional):</label>
+                        <select id="recPrice" name="price">
+                            <option value="">Select Price Range</option>
+                            <option value="$">$ Budget-friendly</option>
+                            <option value="$$">$$ Moderate</option>
+                            <option value="$$$">$$$ Expensive</option>
+                            <option value="$$$$">$$$$ Very Expensive</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">Add Recommendation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service-Specific Recommendation Modal -->
+    <div class="modal" id="serviceRecommendationModal">
+        <div class="modal-content recommendation-modal">
+            <div class="modal-header">
+                <h2 id="serviceModalTitle">Add Service Recommendation</h2>
+                <span class="close" onclick="closeModal('serviceRecommendationModal')">&times;</span>
+            </div>
+            <form class="auth-form" id="serviceRecommendationForm">
+                <input type="hidden" id="serviceCategory" name="serviceCategory" value="">
+                
+                <div class="form-group">
+                    <input type="text" id="serviceName" name="name" placeholder="Name/Title" required>
+                    <label for="serviceName">Name/Title</label>
+                </div>
+                
+                <div class="form-group">
+                    <select id="serviceSubCategory" name="subCategory" required>
+                        <option value="">Select Sub-Category</option>
+                    </select>
+                    <label for="serviceSubCategory">Sub-Category</label>
+                </div>
+                
+                <div class="form-group">
+                    <select id="serviceRating" name="rating" required>
+                        <option value="">Rate it</option>
+                        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                        <option value="4">⭐⭐⭐⭐ Very Good</option>
+                        <option value="3">⭐⭐⭐ Good</option>
+                        <option value="2">⭐⭐ Fair</option>
+                        <option value="1">⭐ Poor</option>
+                    </select>
+                    <label for="serviceRating">Rating</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" id="serviceLocation" name="location" placeholder="Location" required>
+                    <label for="serviceLocation">Location</label>
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="serviceDescription" name="description" rows="4" placeholder="Description" required></textarea>
+                    <label for="serviceDescription">Description</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" id="serviceContact" name="contact" placeholder="Contact Info (optional)">
+                    <label for="serviceContact">Contact Info (optional)</label>
+                </div>
+                
+                <div class="form-group">
+                    <select id="servicePrice" name="price">
+                        <option value="">Select Price Range</option>
+                        <option value="$">$ Budget-friendly</option>
+                        <option value="$$">$$ Moderate</option>
+                        <option value="$$$">$$$ Expensive</option>
+                        <option value="$$$$">$$$$ Very Expensive</option>
+                    </select>
+                    <label for="servicePrice">Price Range (optional)</label>
+                </div>
+                
+                <button type="submit" class="btn-submit">Add Recommendation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Us Modal -->
+    <div id="contactModal" class="modal contact-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Contact Our Family</h3>
+                <span class="close" onclick="closeContactModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <p>family@example.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📞 Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Address</h4>
+                        <p>123 Family Street<br>Hometown, State 12345</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>🌐 Social Media</h4>
+                        <p>@familyname on all platforms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="position: fixed; bottom: 0; left: 0; right: 0; background: white; color: black; text-align: center; padding: 8px; font-size: 0.75rem; z-index: 1000; backdrop-filter: blur(5px);">
+        <p style="margin: 0;">&copy;2025 - 2026 | CREATIVE FAMILY INC. All Rights Reserved</p>
+    </footer>
+
+    <!-- JavaScript for functionality -->
+    <script src="script_v0.11.js"></script>
+</body>
+</html> 

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree - Complete Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Complete family management system with full CRUD operations and user tracking.">
+    <!-- Supabase Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Login Section (shown when not authenticated) -->
+    <section id="login-section" class="auth-container">
+        <div class="auth-form">
+            <div class="auth-header">
+                <h1>🏠 Smith Family Management</h1>
+                <p class="auth-subtitle">Complete Family Management System</p>
+                <p class="auth-description">Professional-grade family data management with full CRUD operations</p>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="login-email">📧 Email Address</label>
+                    <input type="email" id="login-email" name="email" required 
+                           placeholder="your.email@family.com" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">🔒 Password</label>
+                    <input type="password" id="login-password" name="password" required 
+                           placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="primary-button auth-button" id="login-btn">
+                    <span class="btn-text">🚀 Access Management System</span>
+                    <span class="btn-loading" style="display: none;">⏳ Authenticating...</span>
+                </button>
+            </form>
+            
+            <div class="auth-help">
+                <div class="help-section">
+                    <h3>👥 Authorized Family Members</h3>
+                    <p>This is a professional family management system. Contact administrators for access:</p>
+                    <ul>
+                        <li>📧 john.smith@family.com</li>
+                        <li>📧 mary.smith@family.com</li>
+                    </ul>
+                </div>
+                
+                <div class="demo-credentials">
+                    <h4>🧪 Demo Access (for testing):</h4>
+                    <div class="demo-user">
+                        <strong>Email:</strong> admin@smithfamily.com<br>
+                        <strong>Password:</strong> FamilyAdmin123!
+                    </div>
+                </div>
+            </div>
+            
+            <div id="auth-error" class="auth-error" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <span class="error-text"></span>
+            </div>
+        </div>
+        
+        <div class="auth-features">
+            <h3>🚀 Professional Features</h3>
+            <div class="feature-list">
+                <div class="auth-feature">
+                    <span class="feature-icon">📝</span>
+                    <div>
+                        <strong>Complete CRUD Operations</strong>
+                        <p>Create, Read, Update, Delete family members with full tracking</p>
+                    </div>
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">👤</span>
+                    <div>
+                        <strong>User Activity Tracking</strong>
+                        <p>Every change is tracked with user attribution and timestamps</p>
+                    </div>
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">📊</span>
+                    <div>
+                        <strong>Change History</strong>
+                        <p>Complete audit trail of all modifications and deletions</p>
+                    </div>
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">🔒</span>
+                    <div>
+                        <strong>Enterprise Security</strong>
+                        <p>Professional-grade authentication and data protection</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Application (shown when authenticated) -->
+    <div id="app-content" style="display: none;">
+        <!-- Enhanced Navigation with Management Features -->
+        <nav class="management-nav">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <h2>🚀 Family Management System</h2>
+                    <ul>
+                        <li><a href="index.html">🏠 Home</a></li>
+                        <li><a href="about.html">👨‍👩‍👧‍👦 About Our Family</a></li>
+                        <li><a href="gallery.html">📸 Photo Gallery</a></li>
+                        <li><a href="family-tree.html" class="active">🌳 Family Management</a></li>
+                        <li><a href="contact.html">📞 Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <div class="user-info">
+                        <span class="user-welcome">👋 Welcome, <span id="user-email">loading...</span></span>
+                        <span class="user-role">🔧 Family Administrator</span>
+                    </div>
+                    <button onclick="signOut()" class="secondary-button nav-signout">🚪 Sign Out</button>
+                </div>
+            </div>
+        </nav>
+        
+        <header class="management-header">
+            <h1>🚀 Complete Family Management System</h1>
+            <p>Professional-grade family data management with full CRUD operations and user tracking</p>
+            <div class="system-badges">
+                <div class="system-badge">
+                    <span class="badge-icon">🛡️</span>
+                    <span>Authenticated</span>
+                </div>
+                <div class="system-badge">
+                    <span class="badge-icon">📝</span>
+                    <span>Full CRUD</span>
+                </div>
+                <div class="system-badge">
+                    <span class="badge-icon">👤</span>
+                    <span>User Tracking</span>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <!-- Loading indicator -->
+            <div id="loading-section" class="loading-container">
+                <div class="loading-spinner"></div>
+                <p>Loading family management system...</p>
+            </div>
+            
+            <!-- Error display -->
+            <div id="error-section" class="error-container" style="display: none;">
+                <h2>⚠️ System Error</h2>
+                <p id="error-message">Unable to load family data.</p>
+                <button onclick="retryConnection()" class="primary-button">🔄 Retry</button>
+            </div>
+            
+            <!-- Management Controls -->
+            <div class="management-controls" id="main-controls" style="display: none;">
+                <div class="control-section">
+                    <h3>📝 Data Management</h3>
+                    <div class="control-buttons">
+                        <button onclick="addFamilyMember()" class="primary-button">➕ Add Family Member</button>
+                        <button onclick="refreshData()" class="secondary-button">🔄 Refresh Data</button>
+                        <button onclick="exportFamilyData()" class="secondary-button">💾 Export Data</button>
+                        <button onclick="showChangeHistory()" class="secondary-button">📊 View History</button>
+                    </div>
+                </div>
+                
+                <div class="system-status">
+                    <div class="status-item">
+                        <span class="status-indicator" id="connection-status">🟢</span>
+                        <span>System Status: <span id="system-status-text">Active</span></span>
+                    </div>
+                    <div class="status-item">
+                        <span class="tracking-icon">👤</span>
+                        <span>Active User: <span id="current-user">loading...</span></span>
+                    </div>
+                    <div class="status-item">
+                        <span class="time-icon">🕐</span>
+                        <span>Last Update: <span id="last-updated">Loading...</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Features Overview -->
+            <div class="system-features" id="main-intro" style="display: none;">
+                <h2>🚀 Professional Family Management</h2>
+                <div class="features-grid">
+                    <div class="feature-card advanced">
+                        <div class="feature-icon">📝</div>
+                        <h3>Complete CRUD</h3>
+                        <p>Full Create, Read, Update, Delete operations with validation</p>
+                        <div class="feature-status">✅ Active</div>
+                    </div>
+                    <div class="feature-card advanced">
+                        <div class="feature-icon">👤</div>
+                        <h3>User Tracking</h3>
+                        <p>Every action tracked with user attribution and timestamps</p>
+                        <div class="feature-status">✅ Active</div>
+                    </div>
+                    <div class="feature-card advanced">
+                        <div class="feature-icon">📊</div>
+                        <h3>Change History</h3>
+                        <p>Complete audit trail of all system modifications</p>
+                        <div class="feature-status">✅ Active</div>
+                    </div>
+                    <div class="feature-card advanced">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Enterprise Security</h3>
+                        <p>Professional authentication and data protection</p>
+                        <div class="feature-status">✅ Active</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Family Tree Display with Advanced Features -->
+            <div class="family-tree management-tree" id="main-tree" style="display: none;">
+                <!-- Grandparents Generation -->
+                <div class="generation">
+                    <div class="generation-header">
+                        <div class="generation-title">👴👵 Grandparents</div>
+                        <button onclick="addFamilyMember('grandparents')" class="add-generation-btn">➕ Add Grandparent</button>
+                    </div>
+                    <div class="generation-members" data-generation="grandparents">
+                        <!-- Members will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Parents Generation -->
+                <div class="generation">
+                    <div class="generation-header">
+                        <div class="generation-title">👨👩 Parents</div>
+                        <button onclick="addFamilyMember('parents')" class="add-generation-btn">➕ Add Parent</button>
+                    </div>
+                    <div class="generation-members" data-generation="parents">
+                        <!-- Members will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Children Generation -->
+                <div class="generation">
+                    <div class="generation-header">
+                        <div class="generation-title">👧👦 Children</div>
+                        <button onclick="addFamilyMember('children')" class="add-generation-btn">➕ Add Child</button>
+                    </div>
+                    <div class="generation-members" data-generation="children">
+                        <!-- Members will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Extended Family -->
+                <div class="generation">
+                    <div class="generation-header">
+                        <div class="generation-title">👥 Extended Family</div>
+                        <button onclick="addFamilyMember('extended')" class="add-generation-btn">➕ Add Extended</button>
+                    </div>
+                    <div class="generation-members" data-generation="extended">
+                        <!-- Members will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Advanced Statistics Dashboard -->
+            <div class="management-stats" id="main-stats" style="display: none;">
+                <h2>📊 Family Management Dashboard</h2>
+                <div class="stats-dashboard">
+                    <div class="stat-card primary">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="total-members">0</div>
+                            <div class="stat-label">Total Members</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏠</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="total-generations">0</div>
+                            <div class="stat-label">Generations</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="recent-changes">0</div>
+                            <div class="stat-label">Recent Changes</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👤</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="active-users">1</div>
+                            <div class="stat-label">Active Users</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Advanced Add/Edit Member Modal -->
+            <div id="member-modal" class="modal advanced-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modal-title">Add Family Member</h2>
+                        <span class="close" onclick="closeModal()">&times;</span>
+                    </div>
+                    
+                    <form id="member-form" onsubmit="saveFamilyMember(event)">
+                        <div class="form-sections">
+                            <div class="form-section">
+                                <h3>👤 Basic Information</h3>
+                                <div class="form-group">
+                                    <label for="member-name">Full Name *</label>
+                                    <input type="text" id="member-name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="member-relationship">Relationship *</label>
+                                    <select id="member-relationship" required>
+                                        <option value="">Select relationship...</option>
+                                        <option value="Grandfather">Grandfather</option>
+                                        <option value="Grandmother">Grandmother</option>
+                                        <option value="Father">Father</option>
+                                        <option value="Mother">Mother</option>
+                                        <option value="Son">Son</option>
+                                        <option value="Daughter">Daughter</option>
+                                        <option value="Uncle">Uncle</option>
+                                        <option value="Aunt">Aunt</option>
+                                        <option value="Cousin">Cousin</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="member-generation">Generation *</label>
+                                    <select id="member-generation" required>
+                                        <option value="">Select generation...</option>
+                                        <option value="grandparents">Grandparents</option>
+                                        <option value="parents">Parents</option>
+                                        <option value="children">Children</option>
+                                        <option value="extended">Extended Family</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>📝 Additional Details</h3>
+                                <div class="form-group">
+                                    <label for="member-details">Details</label>
+                                    <input type="text" id="member-details" placeholder="Born: 1975 | Occupation | Location">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="member-description">Description</label>
+                                    <textarea id="member-description" rows="4" placeholder="Hobbies, interests, fun facts, achievements..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="primary-button">
+                                <span id="save-btn-text">💾 Save to System</span>
+                                <span id="save-btn-loading" style="display: none;">⏳ Saving...</span>
+                            </button>
+                            <button type="button" onclick="closeModal()" class="secondary-button">❌ Cancel</button>
+                        </div>
+                        
+                        <div class="tracking-notice">
+                            <div class="notice-icon">🛡️</div>
+                            <div class="notice-text">
+                                <strong>Change Tracking:</strong> This action will be recorded with your user account and timestamp for audit purposes.
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Change History Modal -->
+            <div id="history-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>📊 Change History</h2>
+                        <span class="close" onclick="closeHistoryModal()">&times;</span>
+                    </div>
+                    <div id="history-content">
+                        <!-- History will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Message Display -->
+            <div id="message-display" class="message" style="display: none;">
+                <p id="message-text"></p>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="management-footer">
+            <p>&copy; 2024 The Smith Family. Professional Family Management System.</p>
+            <p><small>🔒 Authenticated as: <span id="footer-user">loading...</span> | 
+                     📊 System Version: v0.13 | 
+                     🕐 Last updated: <span id="footer-last-updated">Loading...</span></small></p>
+        </footer>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="family-tree-complete.js"></script>
+</body>
+</html> 
