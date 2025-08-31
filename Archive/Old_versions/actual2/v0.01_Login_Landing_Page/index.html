@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Family Website Course</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-text">Coding Course</span>
+            </div>
+            <div class="nav-links">
+                <a href="#course">Course</a>
+                <a href="#lessons">Lessons</a>
+                <a href="#projects">Projects</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Learn to Code from Scratch</h1>
+                <p class="hero-subtitle">Build Real Projects, Master Programming Skills</p>
+                <p class="hero-description">
+                    Join our comprehensive coding course and learn through hands-on projects. 
+                    Start your programming journey today with step-by-step guidance.
+                </p>
+                <div class="hero-buttons">
+                    <button id="loginBtn" class="btn-primary">Login</button>
+                    <button id="signupBtn" class="btn-secondary">Sign Up</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Authentication Section -->
+    <section id="auth-section" class="auth-section hidden">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2>Join Our Coding Course</h2>
+                <p>Create an account or sign in to start your coding journey</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Sign In</button>
+                <button class="auth-tab" data-tab="signup">Create Account</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                <button type="submit" class="auth-button">Sign In</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" name="name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" name="password" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#" class="terms-link">Terms of Service</a>
+                    </label>
+                </div>
+                <button type="submit" class="auth-button">Create Account</button>
+            </form>
+
+            <div class="auth-divider">
+                <span>or continue with</span>
+            </div>
+
+            <div class="social-auth">
+                <button class="social-btn google-btn">
+                    <span class="social-icon">🔍</span>
+                    Continue with Google
+                </button>
+                <button class="social-btn github-btn">
+                    <span class="social-icon">⚡</span>
+                    Continue with GitHub
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Coding Course. Learn to code step by step.</p>
+        </div>
+    </footer>
+
+    <!-- Success Message -->
+    <div id="authSuccessMessage" class="message success hidden">
+        <div class="message-content">
+            <span class="message-icon">✅</span>
+            <span class="message-text">Successfully logged in! Redirecting to your dashboard...</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 

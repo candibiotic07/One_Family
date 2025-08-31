@@ -1,0 +1,138 @@
+/* =============================================================================
+   V0.04 - BACKGROUND IMAGES & ADVANCED STYLING (Learning Goal: Visual Design)
+   ============================================================================= */
+
+/* 
+   LEARNING OBJECTIVES:
+   - Learn background-image property and related properties
+   - Understand background-size, background-position, background-repeat
+   - Practice using gradients (linear-gradient)
+   - Learn box-shadow for depth effects
+   - Understand transparency with rgba() colors
+   - Practice layering backgrounds and overlays
+*/
+
+/* Reset browser defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body with background image */
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('images/whitebg1.jpg');    /* Background image */
+    background-size: cover;                          /* Scale to cover entire area */
+    background-position: center;                     /* Center the image */
+    background-repeat: no-repeat;                    /* Don't repeat the image */
+    background-attachment: fixed;                    /* Fixed background on scroll */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* FLEXBOX CONTAINER - Main page layout */
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER with semi-transparent background */
+header {
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.9) 0%, rgba(52, 73, 94, 0.8) 100%);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);      /* Shadow for depth */
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);    /* Text shadow */
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;                       /* Smooth transitions */
+}
+
+nav button:hover {
+    text-decoration: underline;
+}
+
+/* MAIN content with overlay background */
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+/* Semi-transparent overlay for better text readability */
+main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);           /* Semi-transparent white overlay */
+    backdrop-filter: blur(2px);                      /* Blur effect */
+}
+
+.content {
+    text-align: center;
+    max-width: 600px;
+    position: relative;                              /* Above the overlay */
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.9);          /* Semi-transparent content background */
+    padding: 40px;
+    border-radius: 15px;                            /* Rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);    /* Content shadow */
+}
+
+.content h2 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.content h3 {
+    font-size: 1.5rem;
+    color: #3498db;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Footer with gradient background */
+footer {
+    background: linear-gradient(135deg, rgba(52, 73, 94, 0.9) 0%, rgba(44, 62, 80, 0.9) 100%);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+footer p {
+    font-size: 0.9rem;
+    margin: 0;
+} 

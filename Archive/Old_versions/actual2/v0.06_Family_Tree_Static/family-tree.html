@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree - Johnson Family Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation menu - same on all pages -->
+    <nav>
+        <h2>Explore Our Website</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Our Family</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="family-tree.html">Family Tree</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Page header -->
+    <header>
+        <h1>The Johnson Family Tree</h1>
+        <p>Discover our family connections and relationships across generations</p>
+    </header>
+    
+    <!-- Main content area -->
+    <main>
+        <!-- Instructions section -->
+        <section class="tree-intro">
+            <h2>Our Family Connections</h2>
+            <p>
+                This family tree shows the relationships between our family members. 
+                Each person is represented by a card showing their name, role in the family, 
+                and a few personal details. In future versions, you'll be able to add, 
+                edit, and manage family members!
+            </p>
+        </section>
+        
+        <!-- Family Tree Structure -->
+        <section class="family-tree">
+            <!-- Grandparents Generation -->
+            <div class="generation">
+                <h3>Grandparents</h3>
+                <div class="generation-members">
+                    <div class="family-member">
+                        <h4>Robert Johnson</h4>
+                        <p class="relationship">Grandfather (Father's side)</p>
+                        <p class="details">Born: 1945 | Occupation: Retired Engineer</p>
+                        <p class="description">Loves woodworking and telling stories about the "good old days"</p>
+                    </div>
+                    
+                    <div class="family-member">
+                        <h4>Margaret Johnson</h4>
+                        <p class="relationship">Grandmother (Father's side)</p>
+                        <p class="details">Born: 1948 | Occupation: Retired Teacher</p>
+                        <p class="description">Famous for her apple pie and endless knitting projects</p>
+                    </div>
+                    
+                    <div class="family-member">
+                        <h4>David Williams</h4>
+                        <p class="relationship">Grandfather (Mother's side)</p>
+                        <p class="details">Born: 1943 | Occupation: Retired Police Officer</p>
+                        <p class="description">Still plays guitar and tells the best adventure stories</p>
+                    </div>
+                    
+                    <div class="family-member">
+                        <h4>Linda Williams</h4>
+                        <p class="relationship">Grandmother (Mother's side)</p>
+                        <p class="details">Born: 1946 | Occupation: Retired Nurse</p>
+                        <p class="description">Green thumb extraordinaire with the most beautiful garden</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Parents Generation -->
+            <div class="generation">
+                <h3>Parents</h3>
+                <div class="generation-members">
+                    <div class="family-member primary">
+                        <h4>Michael Johnson</h4>
+                        <p class="relationship">Father</p>
+                        <p class="details">Born: 1972 | Occupation: Software Engineer</p>
+                        <p class="description">Weekend barbecue master and amateur photographer</p>
+                    </div>
+                    
+                    <div class="family-member primary">
+                        <h4>Sarah Johnson (née Williams)</h4>
+                        <p class="relationship">Mother</p>
+                        <p class="details">Born: 1974 | Occupation: Elementary School Teacher</p>
+                        <p class="description">Marathon runner and family event coordinator</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Children Generation -->
+            <div class="generation">
+                <h3>Children</h3>
+                <div class="generation-members">
+                    <div class="family-member">
+                        <h4>Emma Johnson</h4>
+                        <p class="relationship">Daughter</p>
+                        <p class="details">Born: 2008 | Grade: 10th Grade</p>
+                        <p class="description">Soccer star and budding artist with a love for photography</p>
+                    </div>
+                    
+                    <div class="family-member">
+                        <h4>Jake Johnson</h4>
+                        <p class="relationship">Son</p>
+                        <p class="details">Born: 2010 | Grade: 8th Grade</p>
+                        <p class="description">Future game developer and current Minecraft architecture expert</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Extended Family Section -->
+            <div class="generation">
+                <h3>Extended Family</h3>
+                <div class="generation-members extended">
+                    <div class="family-member">
+                        <h4>Tom Johnson</h4>
+                        <p class="relationship">Uncle (Michael's brother)</p>
+                        <p class="details">Lives in: California | Occupation: Chef</p>
+                        <p class="description">Brings amazing food to every family gathering</p>
+                    </div>
+                    
+                    <div class="family-member">
+                        <h4>Lisa Johnson</h4>
+                        <p class="relationship">Aunt (Tom's wife)</p>
+                        <p class="details">Lives in: California | Occupation: Graphic Designer</p>
+                        <p class="description">Creates all our family reunion invitations</p>
+                    </div>
+                    
+                    <div class="family-member">
+                        <h4>Amy Williams</h4>
+                        <p class="relationship">Aunt (Sarah's sister)</p>
+                        <p class="details">Lives in: Texas | Occupation: Veterinarian</p>
+                        <p class="description">The family's go-to person for all pet questions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Family Statistics -->
+        <section class="family-stats">
+            <h2>Family Tree Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">11</span>
+                    <span class="stat-label">Total Family Members</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Generations</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">States Represented</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Different Professions</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Future Features Preview -->
+        <section class="future-features">
+            <h2>Coming Soon</h2>
+            <p>In the next versions of our family website, you'll be able to:</p>
+            <ul>
+                <li>✨ Add new family members with a simple form</li>
+                <li>📝 Edit existing family member information</li>
+                <li>🗑️ Remove family members (with confirmation)</li>
+                <li>🔍 Search for specific family members</li>
+                <li>📊 See updated statistics automatically</li>
+                <li>💾 Save all changes permanently</li>
+            </ul>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 The Johnson Family. Made with love and HTML!</p>
+    </footer>
+</body>
+</html> 

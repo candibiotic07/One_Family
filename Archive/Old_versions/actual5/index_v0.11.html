@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Website - Recommendations</title>
+    <link rel="stylesheet" href="style_v0.11.css">
+</head>
+<body>
+    <!-- Main Landing Page Container -->
+    <div class="container" id="landingPage">
+        <header>
+            <div class="logo">
+                <img src="images/LPlogo.svg" alt="Family Website Logo" style="height: 62px; margin-right: 0px;">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="header-nav">
+                <button class="btn-contact" onclick="openContactModal()">Contact Us</button>
+                <svg class="btn-member-login" width="48" height="48" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="openLoginModal()">
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                        d="M144.500000,125.500000 
+                        C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                        C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                        C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                        C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                        C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                        C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                        d="M127.000000,126.000000 
+                        C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                        C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                        d="M144.500000,126.000000 
+                        C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                        C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                        d="M180.500000,162.000000 
+                        C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                        d="M193.500000,162.500000 
+                        C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                        d="M181.500000,150.500000 
+                        C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                        d="M130.000000,46.000000 
+                        C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                        C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                        C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                        C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                        C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                        C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                        C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                        C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                        C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                        C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                        C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                </svg>
+            </nav>
+        </header>
+        
+        <main class="hero-section">
+            <div class="hero-content">
+                <h1>WELCOME</h1>
+                <p>One stop for families to collaborate and share family pride and values with their beloved ones!</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-signup" onclick="openSignupModal()">Sign Up</button>
+                    <button class="btn-login" onclick="openLoginModal()">Login</button>
+                </div>
+            </div>
+            
+
+            
+            <!-- Decorative elements -->
+            <div class="hero-decoration">
+                <div class="decoration-circle circle-1"></div>
+                <div class="decoration-circle circle-2"></div>
+                <div class="decoration-circle circle-3"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Modal (Hidden by default) -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back!</h2>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Login</button>
+                
+                <p class="switch-form">
+                    Don't have an account? 
+                    <a href="#" onclick="switchToSignup()">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal (Hidden by default) -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join Our Family!</h2>
+                <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            </div>
+            <form class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name:</label>
+                    <input type="text" id="signupName" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password:</label>
+                    <input type="password" id="signupPassword" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Sign Up</button>
+                
+                <p class="switch-form">
+                    Already have an account? 
+                    <a href="#" onclick="switchToLogin()">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Home Page (Hidden by default, shows after login) -->
+    <div class="page" id="homePage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                
+                <!-- Services Dropdown -->
+                <div class="services-dropdown">
+                    <a href="#" onclick="toggleServicesDropdown(event)" class="services-link">
+                        Services <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content" id="servicesDropdown">
+                        <a href="#" onclick="showServicePage('familyTreePage')">Family Tree</a>
+                        <a href="#" onclick="showServicePage('homeServicesPage')">Home Services</a>
+                        <a href="#" onclick="showServicePage('restaurantsPage')">Restaurants</a>
+                        <a href="#" onclick="showServicePage('healthcarePage')">Healthcare</a>
+                        <a href="#" onclick="showServicePage('educationPage')">Education</a>
+                        <a href="#" onclick="showServicePage('financePage')">Finance</a>
+                        <a href="#" onclick="showServicePage('realEstatePage')">Real Estate</a>
+                    </div>
+                </div>
+                
+                <a href="#" onclick="openContactModal()">Contact Us</a>
+                
+                <!-- User Menu with Loginlogo.svg -->
+                <div class="user-menu-dropdown">
+                    <svg class="user-menu-logo" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="toggleUserDropdown(event)">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,125.500000 
+                            C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                            C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                            C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                            C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                            C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                            C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M127.000000,126.000000 
+                            C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                            C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,126.000000 
+                            C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                            C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M180.500000,162.000000 
+                            C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M193.500000,162.500000 
+                            C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M181.500000,150.500000 
+                            C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M130.000000,46.000000 
+                            C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                            C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                            C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                            C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                            C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                            C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                            C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                            C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                            C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                            C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                            C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="home-content">
+            <div class="welcome-section">
+                <h1>Welcome to Your Family Website!</h1>
+                <p id="userWelcome">Hello! Start exploring your family website.</p>
+                
+                <div class="family-content">
+                    <div class="family-intro">
+                        <h2>Building Connections, Sharing Memories</h2>
+                        <p>Family is where life begins and love never ends. This website is your digital space to celebrate the bonds that make us who we are, preserve precious memories, and stay connected across generations.</p>
+                    </div>
+                    
+                    <div class="family-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">💝</div>
+                            <h3>Cherished Memories</h3>
+                            <p>Every family has a story worth telling. From childhood adventures to milestone celebrations, our shared experiences create the tapestry of our family legacy.</p>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🏡</div>
+                            <h3>Home & Heritage</h3>
+                            <p>Home isn't just a place—it's where our hearts belong. Discover the traditions, values, and stories that have shaped our family through the years.</p>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🌟</div>
+                            <h3>Growing Together</h3>
+                            <p>As we grow and change, our family bond remains constant. This space celebrates both our individual journeys and our collective strength.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="family-quote">
+                        <blockquote>
+                            "Family isn't always blood. It's the people in your life who want you in theirs; the ones who accept you for who you are."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Recommendations Page (New in V0.11) -->
+    <div class="page" id="recommendationsPage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                
+                <!-- Services Dropdown -->
+                <div class="services-dropdown">
+                    <a href="#" onclick="toggleServicesDropdown(event)" class="services-link active">
+                        Services <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content" id="servicesDropdownRec">
+                        <a href="#" onclick="showServicePage('familyTreePage')">Family Tree</a>
+                        <a href="#" onclick="showServicePage('homeServicesPage')">Home Services</a>
+                        <a href="#" onclick="showServicePage('restaurantsPage')">Restaurants</a>
+                        <a href="#" onclick="showServicePage('healthcarePage')">Healthcare</a>
+                        <a href="#" onclick="showServicePage('educationPage')">Education</a>
+                        <a href="#" onclick="showServicePage('financePage')">Finance</a>
+                        <a href="#" onclick="showServicePage('realEstatePage')">Real Estate</a>
+                    </div>
+                </div>
+                
+                <a href="#" onclick="openContactModal()">Contact Us</a>
+                
+                <!-- User Menu with Loginlogo.svg -->
+                <div class="user-menu-dropdown">
+                    <svg class="user-menu-logo" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="toggleUserDropdown(event)">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,125.500000 
+                            C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                            C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                            C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                            C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                            C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                            C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M127.000000,126.000000 
+                            C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                            C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,126.000000 
+                            C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                            C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M180.500000,162.000000 
+                            C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M193.500000,162.500000 
+                            C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M181.500000,150.500000 
+                            C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M130.000000,46.000000 
+                            C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                            C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                            C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                            C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                            C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                            C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                            C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                            C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                            C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                            C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                            C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="recommendations-content">
+            <div class="recommendations-header">
+                <h1>Family Recommendations</h1>
+                <p>Discover our favorite places and trusted services - recommendations from our family to yours!</p>
+                <button class="btn-add-recommendation" onclick="openAddRecommendationModal()">+ Add Recommendation</button>
+            </div>
+            
+            <div class="recommendations-categories">
+                <div class="category-filters">
+                    <button class="filter-btn active" onclick="filterRecommendations('all')">All</button>
+                    <button class="filter-btn" onclick="filterRecommendations('restaurants')">🍽️ Restaurants</button>
+                    <button class="filter-btn" onclick="filterRecommendations('education')">🎓 Education</button>
+                    <button class="filter-btn" onclick="filterRecommendations('healthcare')">🏥 Healthcare</button>
+                    <button class="filter-btn" onclick="filterRecommendations('services')">🛠️ Services</button>
+                    <button class="filter-btn" onclick="filterRecommendations('entertainment')">🎪 Entertainment</button>
+                </div>
+            </div>
+            
+            <div class="recommendations-grid" id="recommendationsGrid">
+                <!-- Sample recommendations will be loaded here -->
+            </div>
+            
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <h3>No Recommendations Yet</h3>
+                <p>Be the first to add a recommendation for your family and visitors!</p>
+                <button class="btn-primary" onclick="openAddRecommendationModal()">Add First Recommendation</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Recommendation Modal -->
+    <div class="modal" id="addRecommendationModal">
+        <div class="modal-content recommendation-modal">
+            <div class="modal-header">
+                <h2>Add New Recommendation</h2>
+                <span class="close" onclick="closeModal('addRecommendationModal')">&times;</span>
+            </div>
+            <form class="recommendation-form" id="recommendationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recName">Name/Title:</label>
+                        <input type="text" id="recName" name="name" placeholder="e.g., Mario's Italian Restaurant" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recCategory">Category:</label>
+                        <select id="recCategory" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="restaurants">🍽️ Restaurants</option>
+                            <option value="education">🎓 Education</option>
+                            <option value="healthcare">🏥 Healthcare</option>
+                            <option value="services">🛠️ Services</option>
+                            <option value="entertainment">🎪 Entertainment</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recRating">Rating:</label>
+                        <select id="recRating" name="rating" required>
+                            <option value="">Rate it</option>
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                            <option value="3">⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Fair</option>
+                            <option value="1">⭐ Poor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recLocation">Location:</label>
+                        <input type="text" id="recLocation" name="location" placeholder="e.g., 123 Main St, City" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recDescription">Description:</label>
+                    <textarea id="recDescription" name="description" rows="4" placeholder="Tell us why you recommend this place..." required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recContact">Contact Info (optional):</label>
+                        <input type="text" id="recContact" name="contact" placeholder="Phone number or website">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recPrice">Price Range (optional):</label>
+                        <select id="recPrice" name="price">
+                            <option value="">Select Price Range</option>
+                            <option value="$">$ Budget-friendly</option>
+                            <option value="$$">$$ Moderate</option>
+                            <option value="$$$">$$$ Expensive</option>
+                            <option value="$$$$">$$$$ Very Expensive</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">Add Recommendation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service-Specific Recommendation Modal -->
+    <div class="modal" id="serviceRecommendationModal">
+        <div class="modal-content recommendation-modal">
+            <div class="modal-header">
+                <h2 id="serviceModalTitle">Add Service Recommendation</h2>
+                <span class="close" onclick="closeModal('serviceRecommendationModal')">&times;</span>
+            </div>
+            <form class="recommendation-form" id="serviceRecommendationForm">
+                <input type="hidden" id="serviceCategory" name="serviceCategory" value="">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceName">Name/Title:</label>
+                        <input type="text" id="serviceName" name="name" placeholder="e.g., Mario's Italian Restaurant" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serviceRating">Rating:</label>
+                        <select id="serviceRating" name="rating" required>
+                            <option value="">Rate it</option>
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                            <option value="3">⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Fair</option>
+                            <option value="1">⭐ Poor</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceLocation">Location:</label>
+                    <input type="text" id="serviceLocation" name="location" placeholder="e.g., 123 Main St, City" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceDescription">Description:</label>
+                    <textarea id="serviceDescription" name="description" rows="4" placeholder="Tell us why you recommend this service..." required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceContact">Contact Info (optional):</label>
+                        <input type="text" id="serviceContact" name="contact" placeholder="Phone number or website">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="servicePrice">Price Range (optional):</label>
+                        <select id="servicePrice" name="price">
+                            <option value="">Select Price Range</option>
+                            <option value="$">$ Budget-friendly</option>
+                            <option value="$$">$$ Moderate</option>
+                            <option value="$$$">$$$ Expensive</option>
+                            <option value="$$$$">$$$$ Very Expensive</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">Add Recommendation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Us Modal -->
+    <div id="contactModal" class="modal contact-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Contact Our Family</h3>
+                <span class="close" onclick="closeContactModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <p>family@example.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📞 Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Address</h4>
+                        <p>123 Family Street<br>Hometown, State 12345</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>🌐 Social Media</h4>
+                        <p>@familyname on all platforms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Services Page -->
+    <div class="page" id="homeServicesPage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                
+                <!-- Services Dropdown -->
+                <div class="services-dropdown">
+                    <a href="#" onclick="toggleServicesDropdown(event)" class="services-link active">
+                        Services <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content" id="servicesDropdownHomeServices">
+                        <a href="#" onclick="showServicePage('familyTreePage')">Family Tree</a>
+                        <a href="#" onclick="showServicePage('homeServicesPage')" class="active">Home Services</a>
+                        <a href="#" onclick="showServicePage('restaurantsPage')">Restaurants</a>
+                        <a href="#" onclick="showServicePage('healthcarePage')">Healthcare</a>
+                        <a href="#" onclick="showServicePage('educationPage')">Education</a>
+                        <a href="#" onclick="showServicePage('financePage')">Finance</a>
+                        <a href="#" onclick="showServicePage('realEstatePage')">Real Estate</a>
+                    </div>
+                </div>
+                
+                <a href="#" onclick="openContactModal()">Contact Us</a>
+                
+                <!-- User Menu -->
+                <div class="user-menu-dropdown">
+                    <svg class="user-menu-logo" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="toggleUserDropdown(event)">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,125.500000 
+                            C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                            C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                            C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                            C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                            C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                            C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M127.000000,126.000000 
+                            C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                            C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,126.000000 
+                            C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                            C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M180.500000,162.000000 
+                            C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M193.500000,162.500000 
+                            C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M181.500000,150.500000 
+                            C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M130.000000,46.000000 
+                            C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                            C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                            C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                            C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                            C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                            C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                            C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                            C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                            C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                            C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                            C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="service-content">
+            <div class="service-header">
+                <h1>🛠️ Home Services</h1>
+                <p>Trusted home service providers recommended by our family members</p>
+                <button class="btn-add-recommendation" onclick="openServiceRecommendationModal('homeServices')">+ Add Home Service Recommendation</button>
+            </div>
+            
+            <div class="service-grid" id="homeServicesGrid">
+                <div class="service-card">
+                    <h3>ABC Plumbing Services</h3>
+                    <div class="service-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 Downtown Area</p>
+                    <p class="service-description">Excellent plumbing service! Fixed our kitchen sink leak quickly and professionally. Fair pricing and very reliable.</p>
+                    <p class="service-contact">📞 (555) 123-4567</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Dad</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Green Thumb Landscaping</h3>
+                    <div class="service-rating">⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 Suburban Area</p>
+                    <p class="service-description">Great landscaping work! They transformed our backyard into a beautiful garden space. Very professional team.</p>
+                    <p class="service-contact">📞 (555) 987-6543</p>
+                    <p class="service-price">💰 $$$</p>
+                    <p class="service-added-by">Added by: Mom</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>QuickFix Handyman</h3>
+                    <div class="service-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 City Wide</p>
+                    <p class="service-description">Amazing handyman service! Fixed multiple issues around the house in one visit. Highly recommended for any home repairs.</p>
+                    <p class="service-contact">📞 (555) 456-7890</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Uncle John</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Restaurants Page -->
+    <div class="page" id="restaurantsPage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                
+                <!-- Services Dropdown -->
+                <div class="services-dropdown">
+                    <a href="#" onclick="toggleServicesDropdown(event)" class="services-link active">
+                        Services <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content" id="servicesDropdownRestaurants">
+                        <a href="#" onclick="showServicePage('familyTreePage')">Family Tree</a>
+                        <a href="#" onclick="showServicePage('homeServicesPage')">Home Services</a>
+                        <a href="#" onclick="showServicePage('restaurantsPage')" class="active">Restaurants</a>
+                        <a href="#" onclick="showServicePage('healthcarePage')">Healthcare</a>
+                        <a href="#" onclick="showServicePage('educationPage')">Education</a>
+                        <a href="#" onclick="showServicePage('financePage')">Finance</a>
+                        <a href="#" onclick="showServicePage('realEstatePage')">Real Estate</a>
+                    </div>
+                </div>
+                
+                <a href="#" onclick="openContactModal()">Contact Us</a>
+                
+                <!-- User Menu -->
+                <div class="user-menu-dropdown">
+                    <svg class="user-menu-logo" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="toggleUserDropdown(event)">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,125.500000 
+                            C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                            C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                            C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                            C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                            C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                            C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M127.000000,126.000000 
+                            C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                            C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,126.000000 
+                            C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                            C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M180.500000,162.000000 
+                            C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M193.500000,162.500000 
+                            C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M181.500000,150.500000 
+                            C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M130.000000,46.000000 
+                            C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                            C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                            C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                            C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                            C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                            C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                            C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                            C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                            C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                            C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                            C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="service-content">
+            <div class="service-header">
+                <h1>🍽️ Restaurants</h1>
+                <p>Delicious dining experiences recommended by our family</p>
+                <button class="btn-add-recommendation" onclick="openServiceRecommendationModal('restaurants')">+ Add Restaurant Recommendation</button>
+            </div>
+            
+            <div class="service-grid" id="restaurantsGrid">
+                <div class="service-card">
+                    <h3>Mario's Italian Restaurant</h3>
+                    <div class="service-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 123 Main Street, Downtown</p>
+                    <p class="service-description">Amazing authentic Italian food! The pasta is handmade and the atmosphere is perfect for family dinners. We've been going here for years!</p>
+                    <p class="service-contact">📞 (555) 123-4567</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Family Admin</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Sakura Sushi House</h3>
+                    <div class="service-rating">⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 456 Food Plaza, Midtown</p>
+                    <p class="service-description">Fresh sushi and great service! The chef's special rolls are incredible. Perfect for date nights or special occasions.</p>
+                    <p class="service-contact">📞 (555) 234-5678</p>
+                    <p class="service-price">💰 $$$</p>
+                    <p class="service-added-by">Added by: Sister</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>The Burger Joint</h3>
+                    <div class="service-rating">⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 789 College Ave, University District</p>
+                    <p class="service-description">Best burgers in town! Huge portions, great prices, and the milkshakes are amazing. Perfect for casual family meals.</p>
+                    <p class="service-contact">📞 (555) 345-6789</p>
+                    <p class="service-price">💰 $</p>
+                    <p class="service-added-by">Added by: Cousin Mike</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Healthcare Page -->
+    <div class="page" id="healthcarePage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                
+                <!-- Services Dropdown -->
+                <div class="services-dropdown">
+                    <a href="#" onclick="toggleServicesDropdown(event)" class="services-link active">
+                        Services <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content" id="servicesDropdownHealthcare">
+                        <a href="#" onclick="showServicePage('familyTreePage')">Family Tree</a>
+                        <a href="#" onclick="showServicePage('homeServicesPage')">Home Services</a>
+                        <a href="#" onclick="showServicePage('restaurantsPage')">Restaurants</a>
+                        <a href="#" onclick="showServicePage('healthcarePage')" class="active">Healthcare</a>
+                        <a href="#" onclick="showServicePage('educationPage')">Education</a>
+                        <a href="#" onclick="showServicePage('financePage')">Finance</a>
+                        <a href="#" onclick="showServicePage('realEstatePage')">Real Estate</a>
+                    </div>
+                </div>
+                
+                <a href="#" onclick="openContactModal()">Contact Us</a>
+                
+                <!-- User Menu -->
+                <div class="user-menu-dropdown">
+                    <svg class="user-menu-logo" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="toggleUserDropdown(event)">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,125.500000 
+                            C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                            C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                            C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                            C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                            C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                            C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M127.000000,126.000000 
+                            C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                            C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,126.000000 
+                            C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                            C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M180.500000,162.000000 
+                            C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M193.500000,162.500000 
+                            C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M181.500000,150.500000 
+                            C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M130.000000,46.000000 
+                            C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                            C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                            C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                            C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                            C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                            C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                            C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                            C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                            C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                            C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                            C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="service-content">
+            <div class="service-header">
+                <h1>🏥 Healthcare</h1>
+                <p>Trusted healthcare providers recommended by our family</p>
+                <button class="btn-add-recommendation" onclick="openServiceRecommendationModal('healthcare')">+ Add Healthcare Recommendation</button>
+            </div>
+            
+            <div class="service-grid" id="healthcareGrid">
+                <div class="service-card">
+                    <h3>Dr. Smith Family Practice</h3>
+                    <div class="service-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 789 Health Blvd, Medical District</p>
+                    <p class="service-description">Wonderful family doctor who takes time to listen and provides excellent care. Great with kids and adults alike.</p>
+                    <p class="service-contact">📞 (555) 987-6543</p>
+                    <p class="service-price">💰 $$$</p>
+                    <p class="service-added-by">Added by: Family Admin</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Bright Smile Dental</h3>
+                    <div class="service-rating">⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 456 Dental Plaza, Downtown</p>
+                    <p class="service-description">Excellent dental care with modern equipment. The staff is very friendly and makes visits comfortable. Great for the whole family.</p>
+                    <p class="service-contact">📞 (555) 234-5678</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Mom</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Clear Vision Eye Care</h3>
+                    <div class="service-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 123 Vision Center, Medical Plaza</p>
+                    <p class="service-description">Outstanding eye care services! Dr. Johnson is thorough and professional. Great selection of frames and competitive pricing.</p>
+                    <p class="service-contact">📞 (555) 345-6789</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Grandpa</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Education Page -->
+    <div class="page" id="educationPage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                
+                <!-- Services Dropdown -->
+                <div class="services-dropdown">
+                    <a href="#" onclick="toggleServicesDropdown(event)" class="services-link active">
+                        Services <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content" id="servicesDropdownEducation">
+                        <a href="#" onclick="showServicePage('familyTreePage')">Family Tree</a>
+                        <a href="#" onclick="showServicePage('homeServicesPage')">Home Services</a>
+                        <a href="#" onclick="showServicePage('restaurantsPage')">Restaurants</a>
+                        <a href="#" onclick="showServicePage('healthcarePage')">Healthcare</a>
+                        <a href="#" onclick="showServicePage('educationPage')" class="active">Education</a>
+                        <a href="#" onclick="showServicePage('financePage')">Finance</a>
+                        <a href="#" onclick="showServicePage('realEstatePage')">Real Estate</a>
+                    </div>
+                </div>
+                
+                <a href="#" onclick="openContactModal()">Contact Us</a>
+                
+                <!-- User Menu -->
+                <div class="user-menu-dropdown">
+                    <svg class="user-menu-logo" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="toggleUserDropdown(event)">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,125.500000 
+                            C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                            C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                            C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                            C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                            C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                            C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M127.000000,126.000000 
+                            C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                            C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,126.000000 
+                            C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                            C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M180.500000,162.000000 
+                            C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M193.500000,162.500000 
+                            C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M181.500000,150.500000 
+                            C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M130.000000,46.000000 
+                            C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                            C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                            C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                            C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                            C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                            C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                            C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                            C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                            C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                            C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                            C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="service-content">
+            <div class="service-header">
+                <h1>🎓 Education</h1>
+                <p>Educational institutions and services recommended by our family</p>
+                <button class="btn-add-recommendation" onclick="openServiceRecommendationModal('education')">+ Add Education Recommendation</button>
+            </div>
+            
+            <div class="service-grid" id="educationGrid">
+                <div class="service-card">
+                    <h3>Sunny Elementary School</h3>
+                    <div class="service-rating">⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 456 Education Ave, Suburbs</p>
+                    <p class="service-description">Excellent elementary school with caring teachers and great programs. Our kids loved going here and made lifelong friends.</p>
+                    <p class="service-contact">🌐 www.sunnyelementary.edu</p>
+                    <p class="service-price">💰 Public School</p>
+                    <p class="service-added-by">Added by: Family Admin</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Math Tutoring Center</h3>
+                    <div class="service-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 789 Learning Lane, Downtown</p>
+                    <p class="service-description">Amazing math tutoring services! My daughter improved from C's to A's in just one semester. Patient and skilled tutors.</p>
+                    <p class="service-contact">📞 (555) 678-9012</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Sister</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Music Academy</h3>
+                    <div class="service-rating">⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 321 Harmony Street, Arts District</p>
+                    <p class="service-description">Great music school for kids and adults. Excellent piano and guitar instructors. Flexible scheduling and reasonable rates.</p>
+                    <p class="service-contact">📞 (555) 789-0123</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Cousin Sarah</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Finance Page -->
+    <div class="page" id="financePage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                
+                <!-- Services Dropdown -->
+                <div class="services-dropdown">
+                    <a href="#" onclick="toggleServicesDropdown(event)" class="services-link active">
+                        Services <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content" id="servicesDropdownFinance">
+                        <a href="#" onclick="showServicePage('familyTreePage')">Family Tree</a>
+                        <a href="#" onclick="showServicePage('homeServicesPage')">Home Services</a>
+                        <a href="#" onclick="showServicePage('restaurantsPage')">Restaurants</a>
+                        <a href="#" onclick="showServicePage('healthcarePage')">Healthcare</a>
+                        <a href="#" onclick="showServicePage('educationPage')">Education</a>
+                        <a href="#" onclick="showServicePage('financePage')" class="active">Finance</a>
+                        <a href="#" onclick="showServicePage('realEstatePage')">Real Estate</a>
+                    </div>
+                </div>
+                
+                <a href="#" onclick="openContactModal()">Contact Us</a>
+                
+                <!-- User Menu -->
+                <div class="user-menu-dropdown">
+                    <svg class="user-menu-logo" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="toggleUserDropdown(event)">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,125.500000 
+                            C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                            C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                            C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                            C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                            C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                            C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M127.000000,126.000000 
+                            C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                            C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,126.000000 
+                            C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                            C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M180.500000,162.000000 
+                            C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M193.500000,162.500000 
+                            C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M181.500000,150.500000 
+                            C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M130.000000,46.000000 
+                            C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                            C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                            C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                            C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                            C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                            C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                            C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                            C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                            C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                            C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                            C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="service-content">
+            <div class="service-header">
+                <h1>💰 Finance</h1>
+                <p>Financial services and advisors recommended by our family</p>
+                <button class="btn-add-recommendation" onclick="openServiceRecommendationModal('finance')">+ Add Finance Recommendation</button>
+            </div>
+            
+            <div class="service-grid" id="financeGrid">
+                <div class="service-card">
+                    <h3>Johnson Financial Planning</h3>
+                    <div class="service-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 123 Money Street, Financial District</p>
+                    <p class="service-description">Excellent financial advisor who helped us plan for retirement and our children's college funds. Very knowledgeable and trustworthy.</p>
+                    <p class="service-contact">📞 (555) 890-1234</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Dad</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Community Credit Union</h3>
+                    <div class="service-rating">⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 456 Banking Ave, Downtown</p>
+                    <p class="service-description">Great local credit union with competitive rates on loans and savings. Excellent customer service and community-focused.</p>
+                    <p class="service-contact">📞 (555) 901-2345</p>
+                    <p class="service-price">💰 Low Fees</p>
+                    <p class="service-added-by">Added by: Mom</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>TaxPro Accounting</h3>
+                    <div class="service-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 789 Tax Plaza, Business District</p>
+                    <p class="service-description">Professional tax preparation services. They found deductions we never knew about and saved us hundreds. Highly recommended!</p>
+                    <p class="service-contact">📞 (555) 012-3456</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Uncle Bob</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Real Estate Page -->
+    <div class="page" id="realEstatePage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                
+                <!-- Services Dropdown -->
+                <div class="services-dropdown">
+                    <a href="#" onclick="toggleServicesDropdown(event)" class="services-link active">
+                        Services <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content" id="servicesDropdownRealEstate">
+                        <a href="#" onclick="showServicePage('familyTreePage')">Family Tree</a>
+                        <a href="#" onclick="showServicePage('homeServicesPage')">Home Services</a>
+                        <a href="#" onclick="showServicePage('restaurantsPage')">Restaurants</a>
+                        <a href="#" onclick="showServicePage('healthcarePage')">Healthcare</a>
+                        <a href="#" onclick="showServicePage('educationPage')">Education</a>
+                        <a href="#" onclick="showServicePage('financePage')">Finance</a>
+                        <a href="#" onclick="showServicePage('realEstatePage')" class="active">Real Estate</a>
+                    </div>
+                </div>
+                
+                <a href="#" onclick="openContactModal()">Contact Us</a>
+                
+                <!-- User Menu -->
+                <div class="user-menu-dropdown">
+                    <svg class="user-menu-logo" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="toggleUserDropdown(event)">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,125.500000 
+                            C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                            C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                            C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                            C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                            C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                            C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M127.000000,126.000000 
+                            C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                            C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,126.000000 
+                            C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                            C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M180.500000,162.000000 
+                            C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M193.500000,162.500000 
+                            C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M181.500000,150.500000 
+                            C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M130.000000,46.000000 
+                            C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                            C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                            C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                            C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                            C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                            C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                            C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                            C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                            C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                            C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                            C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="service-content">
+            <div class="service-header">
+                <h1>🏠 Real Estate</h1>
+                <p>Real estate agents and services recommended by our family</p>
+                <button class="btn-add-recommendation" onclick="openServiceRecommendationModal('realEstate')">+ Add Real Estate Recommendation</button>
+            </div>
+            
+            <div class="service-grid" id="realEstateGrid">
+                <div class="service-card">
+                    <h3>Sarah Martinez Realty</h3>
+                    <div class="service-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 123 Property Lane, Real Estate District</p>
+                    <p class="service-description">Outstanding real estate agent! Sarah helped us find our dream home and negotiated a great price. Very professional and responsive.</p>
+                    <p class="service-contact">📞 (555) 123-4567</p>
+                    <p class="service-price">💰 Standard Commission</p>
+                    <p class="service-added-by">Added by: Family Admin</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Premier Home Inspections</h3>
+                    <div class="service-rating">⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 456 Inspection Ave, Service Area</p>
+                    <p class="service-description">Thorough home inspection service. They caught several issues that could have been costly later. Very detailed report and fair pricing.</p>
+                    <p class="service-contact">📞 (555) 234-5678</p>
+                    <p class="service-price">💰 $$</p>
+                    <p class="service-added-by">Added by: Brother Tom</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>City Mortgage Company</h3>
+                    <div class="service-rating">⭐⭐⭐⭐</div>
+                    <p class="service-location">📍 789 Lending Street, Financial District</p>
+                    <p class="service-description">Great mortgage company with competitive rates and excellent service. Made the home buying process smooth and stress-free.</p>
+                    <p class="service-contact">📞 (555) 345-6789</p>
+                    <p class="service-price">💰 Competitive Rates</p>
+                    <p class="service-added-by">Added by: Aunt Lisa</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+            <!-- Footer -->
+        <footer style="position: fixed; bottom: 0; left: 0; right: 0; background: white; color: black; text-align: center; padding: 8px; font-size: 0.75rem; z-index: 1000; backdrop-filter: blur(5px);">
+        <p style="margin: 0;">&copy;2025 - 2026 | CREATIVE FAMILY INC. All Rights Reserved</p>
+    </footer>
+
+    <!-- JavaScript for functionality -->
+    <script src="script_v0.11.js"></script>
+</body>
+</html> 

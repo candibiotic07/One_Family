@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree - Johnson Family Website</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="family-tree.js"></script>
+</head>
+<body>
+    <nav>
+        <h2>Explore Our Website</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Our Family</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="family-tree.html">Family Tree</a></li>
+        </ul>
+    </nav>
+    
+    <header>
+        <h1>The Johnson Family Tree</h1>
+        <p>Discover, manage, and edit our family connections</p>
+    </header>
+    
+    <main>
+        <!-- Enhanced Controls -->
+        <section class="add-member-controls">
+            <button id="toggle-form-btn" class="primary-button">Add Family Member</button>
+            <p class="controls-help">💡 Add new members or click "Edit" on existing custom members to modify them</p>
+        </section>
+        
+        <!-- Enhanced Add/Edit Member Form -->
+        <section id="add-member-section" class="add-member-form" style="display: none;">
+            <h2>Add New Family Member</h2>
+            <form id="add-member-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="e.g., John Smith" minlength="2">
+                    <small class="field-help">Enter the complete name as you'd like it displayed</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="relationship">Relationship *</label>
+                    <input type="text" id="relationship" name="relationship" required placeholder="e.g., Cousin, Uncle, Friend">
+                    <small class="field-help">How are they related to the family?</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="generation">Generation</label>
+                    <select id="generation" name="generation" required>
+                        <option value="grandparents">Grandparents Generation</option>
+                        <option value="parents">Parents Generation</option>
+                        <option value="children" selected>Children Generation</option>
+                        <option value="extended">Extended Family</option>
+                    </select>
+                    <small class="field-help">Choose the appropriate generation group</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="details">Details</label>
+                    <input type="text" id="details" name="details" placeholder="e.g., Born: 1990 | Occupation: Teacher">
+                    <small class="field-help">Birth year, occupation, or other key details</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3" placeholder="Tell us something special about this person..."></textarea>
+                    <small class="field-help">Share what makes this person special to your family</small>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="primary-button">Add to Family Tree</button>
+                    <button type="reset" class="secondary-button">Clear Form</button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Enhanced Instructions -->
+        <section class="tree-intro">
+            <h2>🌳 Advanced Family Tree Management</h2>
+            <div class="feature-highlights">
+                <div class="feature">
+                    <strong>➕ Add Members:</strong> Use the form above to add new family members
+                </div>
+                <div class="feature">
+                    <strong>✏️ Edit Members:</strong> Click "Edit" on any custom member to modify their information
+                </div>
+                <div class="feature">
+                    <strong>🗑️ Delete Members:</strong> Remove custom members with the "Delete" button
+                </div>
+                <div class="feature">
+                    <strong>💾 Auto-Save:</strong> All changes are automatically saved to your browser
+                </div>
+            </div>
+        </section>
+        
+        <!-- Family Tree Structure -->
+        <section class="family-tree">
+            <div class="generation">
+                <h3>Parents</h3>
+                <div class="generation-members" data-generation="parents"></div>
+            </div>
+            
+            <div class="generation">
+                <h3>Children</h3>
+                <div class="generation-members" data-generation="children"></div>
+            </div>
+            
+            <div class="generation">
+                <h3>Grandparents</h3>
+                <div class="generation-members" data-generation="grandparents"></div>
+            </div>
+            
+            <div class="generation">
+                <h3>Extended Family</h3>
+                <div class="generation-members" data-generation="extended"></div>
+            </div>
+        </section>
+        
+        <!-- Enhanced Statistics -->
+        <section class="family-stats">
+            <h2>Family Tree Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Total Members</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Active Generations</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Custom Members</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">❤️</span>
+                    <span class="stat-label">Love Shared</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 The Johnson Family. Made with love and advanced HTML!</p>
+    </footer>
+</body>
+</html> 

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree - The Smith Family (Secure)</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Secure family tree - accessible only to authorized family members.">
+    <!-- Supabase Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Login Section (shown when not authenticated) -->
+    <section id="login-section" class="auth-container">
+        <div class="auth-form">
+            <div class="auth-header">
+                <h1>🏠 Smith Family Tree</h1>
+                <p class="auth-subtitle">Secure family information portal</p>
+                <p class="auth-description">Please sign in to access our private family data</p>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="login-email">📧 Email Address</label>
+                    <input type="email" id="login-email" name="email" required 
+                           placeholder="your.email@family.com" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">🔒 Password</label>
+                    <input type="password" id="login-password" name="password" required 
+                           placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="primary-button auth-button" id="login-btn">
+                    <span class="btn-text">🔐 Sign In</span>
+                    <span class="btn-loading" style="display: none;">⏳ Signing in...</span>
+                </button>
+            </form>
+            
+            <div class="auth-help">
+                <div class="help-section">
+                    <h3>👥 Family Members Only</h3>
+                    <p>This is a private family portal. If you're a family member and don't have access, please contact:</p>
+                    <ul>
+                        <li>📧 john.smith@family.com</li>
+                        <li>📧 mary.smith@family.com</li>
+                    </ul>
+                </div>
+                
+                <div class="demo-credentials">
+                    <h4>🧪 Demo Credentials (for testing):</h4>
+                    <div class="demo-user">
+                        <strong>Email:</strong> demo@smithfamily.com<br>
+                        <strong>Password:</strong> FamilyDemo123!
+                    </div>
+                </div>
+            </div>
+            
+            <div id="auth-error" class="auth-error" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <span class="error-text"></span>
+            </div>
+        </div>
+        
+        <div class="auth-features">
+            <h3>🔒 Why Authentication?</h3>
+            <div class="feature-list">
+                <div class="auth-feature">
+                    <span class="feature-icon">🛡️</span>
+                    <div>
+                        <strong>Privacy Protection</strong>
+                        <p>Keep family information secure and private</p>
+                    </div>
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">👥</span>
+                    <div>
+                        <strong>User Tracking</strong>
+                        <p>Know who added or edited family information</p>
+                    </div>
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">📊</span>
+                    <div>
+                        <strong>Audit Trail</strong>
+                        <p>Track all changes for accountability</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Application (shown when authenticated) -->
+    <div id="app-content" style="display: none;">
+        <!-- Enhanced Navigation with User Info -->
+        <nav class="secure-nav">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <h2>🔒 Secure Family Portal</h2>
+                    <ul>
+                        <li><a href="index.html">🏠 Home</a></li>
+                        <li><a href="about.html">👨‍👩‍👧‍👦 About Our Family</a></li>
+                        <li><a href="gallery.html">📸 Photo Gallery</a></li>
+                        <li><a href="family-tree.html" class="active">🌳 Family Tree</a></li>
+                        <li><a href="contact.html">📞 Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <div class="user-info">
+                        <span class="user-welcome">👋 Welcome, <span id="user-email">loading...</span></span>
+                        <span class="user-status">🟢 Authenticated</span>
+                    </div>
+                    <button onclick="signOut()" class="secondary-button nav-signout">🚪 Sign Out</button>
+                </div>
+            </div>
+        </nav>
+        
+        <header class="secure-header">
+            <h1>🔒 Secure Family Tree</h1>
+            <p>Protected family information - accessible only to authorized members</p>
+            <div class="security-badge">
+                <span class="badge-icon">🛡️</span>
+                <span>Authenticated Access</span>
+            </div>
+        </header>
+        
+        <main>
+            <!-- Loading indicator -->
+            <div id="loading-section" class="loading-container">
+                <div class="loading-spinner"></div>
+                <p>Loading secure family data...</p>
+            </div>
+            
+            <!-- Error display -->
+            <div id="error-section" class="error-container" style="display: none;">
+                <h2>⚠️ Connection Issue</h2>
+                <p id="error-message">Unable to load family data.</p>
+                <button onclick="retryConnection()" class="primary-button">🔄 Try Again</button>
+            </div>
+            
+            <!-- Main Controls -->
+            <div class="tree-controls secure-controls" id="main-controls" style="display: none;">
+                <button onclick="addFamilyMember()" class="primary-button">➕ Add Family Member</button>
+                <button onclick="refreshData()" class="secondary-button">🔄 Refresh Data</button>
+                <button onclick="exportFamilyData()" class="secondary-button">💾 Export Data</button>
+                
+                <div class="security-info">
+                    <div class="security-status">
+                        <span class="status-indicator" id="connection-status">🟢</span>
+                        <span>Secure Connection Active</span>
+                    </div>
+                    <div class="user-tracking">
+                        <span class="tracking-icon">👤</span>
+                        <span>Changes tracked by: <span id="current-user">loading...</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature Highlights -->
+            <div class="feature-highlights secure-features" id="main-intro" style="display: none;">
+                <h2>🔒 Authenticated Family Tree</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Secure Access</h3>
+                        <p>Only authenticated family members can view and edit</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>User Tracking</h3>
+                        <p>All changes are tracked by user for accountability</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">☁️</div>
+                        <h3>Cloud Security</h3>
+                        <p>Data protected with enterprise-grade security</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Audit Trail</h3>
+                        <p>Complete history of who made what changes</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Family Tree Display -->
+            <div class="family-tree secure-tree" id="main-tree" style="display: none;">
+                <!-- Grandparents Generation -->
+                <div class="generation">
+                    <div class="generation-title">👴👵 Grandparents</div>
+                    <div class="generation-members" data-generation="grandparents">
+                        <!-- Members will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Parents Generation -->
+                <div class="generation">
+                    <div class="generation-title">👨👩 Parents</div>
+                    <div class="generation-members" data-generation="parents">
+                        <!-- Members will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Children Generation -->
+                <div class="generation">
+                    <div class="generation-title">👧👦 Children</div>
+                    <div class="generation-members" data-generation="children">
+                        <!-- Members will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Extended Family -->
+                <div class="generation">
+                    <div class="generation-title">👥 Extended Family</div>
+                    <div class="generation-members" data-generation="extended">
+                        <!-- Members will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enhanced Statistics with User Info -->
+            <div class="family-stats secure-stats" id="main-stats" style="display: none;">
+                <h2>📊 Secure Family Statistics</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-members">0</div>
+                        <div class="stat-label">Total Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-generations">0</div>
+                        <div class="stat-label">Active Generations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="authenticated-users">1</div>
+                        <div class="stat-label">Authenticated Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">🔒</div>
+                        <div class="stat-label">Secure Access</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add/Edit Member Modal -->
+            <div id="member-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal()">&times;</span>
+                    <h2 id="modal-title">Add Family Member</h2>
+                    
+                    <form id="member-form" onsubmit="saveFamilyMember(event)">
+                        <div class="form-group">
+                            <label for="member-name">Full Name:</label>
+                            <input type="text" id="member-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="member-relationship">Relationship:</label>
+                            <select id="member-relationship" required>
+                                <option value="">Select relationship...</option>
+                                <option value="Grandfather">Grandfather</option>
+                                <option value="Grandmother">Grandmother</option>
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Son">Son</option>
+                                <option value="Daughter">Daughter</option>
+                                <option value="Uncle">Uncle</option>
+                                <option value="Aunt">Aunt</option>
+                                <option value="Cousin">Cousin</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="member-generation">Generation:</label>
+                            <select id="member-generation" required>
+                                <option value="">Select generation...</option>
+                                <option value="grandparents">Grandparents</option>
+                                <option value="parents">Parents</option>
+                                <option value="children">Children</option>
+                                <option value="extended">Extended Family</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="member-details">Details:</label>
+                            <input type="text" id="member-details" placeholder="Born: 1975 | Occupation">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="member-description">Description:</label>
+                            <textarea id="member-description" rows="3" placeholder="Hobbies, interests, fun facts..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="primary-button">🔒 Save Securely</button>
+                            <button type="button" onclick="closeModal()" class="secondary-button">❌ Cancel</button>
+                        </div>
+                        
+                        <div class="security-notice">
+                            <small>🛡️ This change will be tracked and attributed to your account</small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Message Display -->
+            <div id="message-display" class="message" style="display: none;">
+                <p id="message-text"></p>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="secure-footer">
+            <p>&copy; 2024 The Smith Family. Secured with authentication!</p>
+            <p><small>🔒 Authenticated as: <span id="footer-user">loading...</span> | 
+                     Last updated: <span id="last-updated">Loading...</span></small></p>
+        </footer>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="family-tree-auth.js"></script>
+</body>
+</html> 

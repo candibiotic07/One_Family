@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Website - Login & Signup</title>
+    <link rel="stylesheet" href="style_v0.10.css">
+</head>
+<body>
+    <!-- Main Landing Page Container -->
+    <div class="container" id="landingPage">
+        <header>
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="header-nav">
+                <button class="btn-contact" onclick="openContactModal()">Contact Us</button>
+                <svg class="btn-member-login" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="openLoginModal()">
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                        d="M144.500000,125.500000 
+                        C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                        C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                        C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                        C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                        C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                        C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                        d="M127.000000,126.000000 
+                        C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                        C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                        d="M144.500000,126.000000 
+                        C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                        C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                        d="M180.500000,162.000000 
+                        C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                        d="M193.500000,162.500000 
+                        C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                        d="M181.500000,150.500000 
+                        C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                        d="M130.000000,46.000000 
+                        C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                        C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                        C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                        C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                        C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                        C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                        C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                        C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                        C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                        C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                        C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                </svg>
+            </nav>
+        </header>
+        
+        <main class="hero-section">
+            <div class="hero-content">
+                <h1>Welcome</h1>
+                <p>Create your own family website to share memories, connect with relatives, and showcase your family tree. Join our community and start building your digital family legacy today!</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-signup" onclick="openSignupModal()">Sign Up</button>
+                    <button class="btn-login" onclick="openLoginModal()">Login</button>
+                </div>
+            </div>
+            
+            <div class="image-section">
+                <div class="image-container">
+                    <img src="images/landingpageimg1.jpg" alt="Landing Page Image" class="landing-image">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Modal (Hidden by default) -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back!</h2>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Login</button>
+                
+                <p class="switch-form">
+                    Don't have an account? 
+                    <a href="#" onclick="switchToSignup()">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal (Hidden by default) -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join Our Family!</h2>
+                <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            </div>
+            <form class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name:</label>
+                    <input type="text" id="signupName" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password:</label>
+                    <input type="password" id="signupPassword" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Sign Up</button>
+                
+                <p class="switch-form">
+                    Already have an account? 
+                    <a href="#" onclick="switchToLogin()">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Home Page (Hidden by default, shows after login) -->
+    <div class="page" id="homePage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('recommendationsPage')">Recommendations</a>
+                <a href="#" onclick="showPage('familyTreePage')">Family Tree</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                <div class="user-menu">
+                    <svg class="btn-user-menu" width="36" height="36" viewBox="0 0 267 238" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;" onclick="toggleUserMenu(event)">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,125.500000 
+                            C145.354263,123.354271 147.491547,122.446045 149.059631,121.067841 
+                            C154.580154,116.215752 156.916595,110.438774 156.628784,102.995018 
+                            C156.296234,94.394058 149.040634,86.379196 141.990723,84.535454 
+                            C131.346436,81.751656 121.284340,86.279663 116.500000,95.750000 
+                            C112.019211,104.619476 115.216995,114.938110 123.391251,122.123711 
+                            C129.884186,127.831322 136.922745,125.762024 144.000000,125.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M127.000000,126.000000 
+                            C124.502670,128.989456 120.480286,129.221268 117.428146,131.399307 
+                            C108.676147,137.644882 103.846153,145.974350 102.500000,156.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M144.500000,126.000000 
+                            C148.780258,129.329620 153.928452,131.259201 158.068207,134.922943 
+                            C163.062683,139.343140 166.048309,144.723160 167.750000,151.000000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M180.500000,162.000000 
+                            C176.534088,162.984726 172.498596,162.299789 168.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M193.500000,162.500000 
+                            C189.500000,162.500000 185.500000,162.500000 181.500000,162.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"
+                            d="M181.500000,150.500000 
+                            C181.500000,158.500000 181.500000,166.500000 181.500000,174.500000 "/>
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"
+                            d="M130.000000,46.000000 
+                            C122.465805,47.871765 114.734192,48.815678 107.475235,51.942509 
+                            C86.210037,61.102589 71.016312,76.172737 61.993237,97.497139 
+                            C56.702499,110.000847 54.963741,123.137848 56.114864,136.490097 
+                            C57.440876,151.870972 62.645718,166.085449 72.038940,178.470459 
+                            C81.952461,191.541504 94.437317,201.404007 110.008965,206.974945 
+                            C123.144966,211.674484 136.518204,213.015915 150.520798,211.156677 
+                            C170.284332,208.532516 186.526901,199.786255 199.972916,185.474564 
+                            C211.614548,173.083435 218.667007,158.460495 221.043289,141.506073 
+                            C225.264969,111.385101 215.760529,86.244804 193.416656,66.092407 
+                            C181.605469,55.439640 167.468689,49.214340 151.523666,46.841011 
+                            C144.462418,45.789986 137.496140,46.414509 130.500000,46.000000 "/>
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn-logout" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="home-content">
+            <div class="welcome-section">
+                <h1>Welcome to Your Family Website!</h1>
+                <p id="userWelcome">Hello! Start exploring your family website.</p>
+                
+                <div class="family-content">
+                    <div class="family-intro">
+                        <h2>Building Connections, Sharing Memories</h2>
+                        <p>Family is where life begins and love never ends. This website is your digital space to celebrate the bonds that make us who we are, preserve precious memories, and stay connected across generations.</p>
+                    </div>
+                    
+                    <div class="family-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">💝</div>
+                            <h3>Cherished Memories</h3>
+                            <p>Every family has a story worth telling. From childhood adventures to milestone celebrations, our shared experiences create the tapestry of our family legacy.</p>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🏡</div>
+                            <h3>Home & Heritage</h3>
+                            <p>Home isn't just a place—it's where our hearts belong. Discover the traditions, values, and stories that have shaped our family through the years.</p>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🌟</div>
+                            <h3>Growing Together</h3>
+                            <p>As we grow and change, our family bond remains constant. This space celebrates both our individual journeys and our collective strength.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="family-quote">
+                        <blockquote>
+                            "Family isn't always blood. It's the people in your life who want you in theirs; the ones who accept you for who you are."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Contact Us Modal -->
+    <div id="contactModal" class="modal contact-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Contact Our Family</h3>
+                <span class="close" onclick="closeContactModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <p>family@example.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📞 Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Address</h4>
+                        <p>123 Family Street<br>Hometown, State 12345</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>🌐 Social Media</h4>
+                        <p>@familyname on all platforms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for functionality -->
+    <script src="script_v0.10.js"></script>
+</body>
+</html> 

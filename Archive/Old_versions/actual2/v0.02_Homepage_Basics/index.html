@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Coding Course</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Modern CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Root Variables */
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --background-white: #ffffff;
+            --background-light: #f8fafc;
+            --border-light: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --success-color: #16a34a;
+            --danger-color: #dc2626;
+        }
+
+        /* Body and Typography */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: url('../images/whitebg1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Modern Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .brand-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* User Navigation */
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(22, 163, 74, 0.1);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--success-color);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--success-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .logout-button {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .logout-button:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.8));
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        main {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        section {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        section p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        img {
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            margin: 1rem 0;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            background: var(--background-light);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .nav-menu h2 {
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .nav-menu ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .nav-menu li:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .nav-menu a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Welcome Message */
+        .welcome-user {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.1), rgba(34, 197, 94, 0.1));
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .welcome-user h2 {
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Auth Required Overlay */
+        .auth-required {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .auth-prompt {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            max-width: 400px;
+            border: 1px solid var(--border-light);
+        }
+
+        .auth-prompt h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .auth-prompt p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .auth-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .auth-button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .user-nav {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            main {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .nav-menu ul {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Required Overlay (shown if not logged in) -->
+    <div id="authRequired" class="auth-required hidden">
+        <div class="auth-prompt">
+            <h2>🔒 Authentication Required</h2>
+            <p>Please log in to access your coding course dashboard.</p>
+            <button id="loginRedirectBtn" class="auth-button">Go to Login</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-text">Coding Course</span>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="../v0.03_About_Contact_Pages/about.html">About</a></li>
+                <li><a href="../v0.03_About_Contact_Pages/contact.html">Contact</a></li>
+                <li><a href="../v0.05_JS_Basics_DOM/index.html">Interactive</a></li>
+            </ul>
+            <div class="user-nav">
+                <div id="userInfo" class="user-info hidden">
+                    <div id="userAvatar" class="user-avatar"></div>
+                    <span id="userName">User</span>
+                </div>
+                <button id="logoutBtn" class="logout-button hidden">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+                    <h1>Welcome to the Coding Course</h1>
+        <p>A place to celebrate our heritage, share memories, and stay connected as a family.</p>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="hidden">
+        <!-- Welcome Message -->
+        <section class="welcome-user">
+            <h2>Welcome back, <span id="welcomeUserName">Family Member</span>! 👋</h2>
+            <p>We're glad to see you again. Explore your family's digital heritage below.</p>
+        </section>
+
+        <!-- Our Story Section -->
+        <section>
+            <h2>Our Family Story</h2>
+            <p>Every family has a unique story filled with love, traditions, and memories that span generations. This website is our digital home where we celebrate our heritage and create new memories together.</p>
+            <img src="../images/whitebg1.jpg" alt="Family Heritage" style="max-width: 400px;">
+        </section>
+
+        <!-- Family Values Section -->
+        <section>
+            <h2>Our Family Values</h2>
+            <p><strong>Love:</strong> We support each other through thick and thin, celebrating successes and overcoming challenges together.</p>
+            <p><strong>Tradition:</strong> We honor our past while embracing the future, keeping alive the customs that make us who we are.</p>
+            <p><strong>Unity:</strong> Despite the miles that may separate us, we remain connected in heart and spirit.</p>
+        </section>
+
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <h2>Explore Our Coding Course</h2>
+            <ul>
+                <li><a href="../v0.03_About_Contact_Pages/about.html">About Our Family</a></li>
+                <li><a href="../v0.03_About_Contact_Pages/contact.html">Contact Us</a></li>
+                <li><a href="../v0.05_JS_Basics_DOM/index.html">Interactive Features</a></li>
+                <li><a href="../v0.06_Family_Tree_Static/index.html">Family Tree</a></li>
+                <li><a href="../v0.07_Family_Tree_Add_View/index.html">Manage Family Tree</a></li>
+                <li><a href="../v0.08_Family_Tree_Edit_Delete/index.html">Edit Family Members</a></li>
+                <li><a href="../v0.09_Deployment_Prep/index.html">Deployment Ready</a></li>
+                <li><a href="../v0.10_Supabase_Intro/index.html">Database Features</a></li>
+                <li><a href="../v0.11_Supabase_Read_Only/index.html">View Database</a></li>
+                <li><a href="../v0.12_Supabase_Auth/index.html">User Management</a></li>
+                <li><a href="../v0.13_Full_CRUD_Supabase/index.html">Full Application</a></li>
+            </ul>
+        </div>
+
+        <!-- Recent Updates Section -->
+        <section>
+            <h2>Recent Updates</h2>
+            <p>🆕 <strong>New Features:</strong> We've added interactive family tree management and user authentication!</p>
+            <p>📸 <strong>Memory Sharing:</strong> Upload and share family photos and stories.</p>
+            <p>🔒 <strong>Secure Access:</strong> Your family data is protected with modern authentication.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Coding Course. Learn to code step by step!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Authentication and user management
+        let isAuthenticated = false;
+        let currentUser = null;
+
+        // DOM elements
+        const authRequired = document.getElementById('authRequired');
+        const mainContent = document.getElementById('mainContent');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+        const welcomeUserName = document.getElementById('welcomeUserName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const loginRedirectBtn = document.getElementById('loginRedirectBtn');
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+            setupEventListeners();
+        });
+
+        function checkAuthentication() {
+            const authData = localStorage.getItem('familyWebsiteAuth');
+            
+            if (authData) {
+                try {
+                    const userData = JSON.parse(authData);
+                    const now = new Date();
+                    const expiresAt = new Date(userData.expiresAt);
+                    
+                    if (userData.isAuthenticated && userData.user && now < expiresAt) {
+                        isAuthenticated = true;
+                        currentUser = userData.user;
+                        showAuthenticatedContent();
+                        return;
+                    }
+                } catch (error) {
+                    console.error('Error parsing auth data:', error);
+                }
+                
+                // Clear invalid auth data
+                localStorage.removeItem('familyWebsiteAuth');
+            }
+            
+            // Not authenticated - show auth required overlay
+            showAuthRequired();
+        }
+
+        function showAuthenticatedContent() {
+            authRequired.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            userInfo.classList.remove('hidden');
+            logoutBtn.classList.remove('hidden');
+            
+            // Update user info
+            if (currentUser) {
+                userName.textContent = currentUser.name;
+                welcomeUserName.textContent = currentUser.name;
+                userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+                userAvatar.style.backgroundColor = currentUser.avatar || '#16a34a';
+            }
+        }
+
+        function showAuthRequired() {
+            authRequired.classList.remove('hidden');
+            mainContent.classList.add('hidden');
+            userInfo.classList.add('hidden');
+            logoutBtn.classList.add('hidden');
+        }
+
+        function setupEventListeners() {
+            if (loginRedirectBtn) {
+                loginRedirectBtn.addEventListener('click', function() {
+                    window.location.href = '../v0.01_Login_Landing_Page/index.html';
+                });
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    logout();
+                });
+            }
+        }
+
+        function logout() {
+            // Clear authentication data
+            localStorage.removeItem('familyWebsiteAuth');
+            
+            // Reset state
+            isAuthenticated = false;
+            currentUser = null;
+            
+            // Show message and redirect
+            showMessage('Logged out successfully. Redirecting...', 'info');
+            
+            setTimeout(function() {
+                window.location.href = '../v0.01_Login_Landing_Page/index.html';
+            }, 1500);
+        }
+
+        function showMessage(text, type = 'info') {
+            const messageEl = document.createElement('div');
+            messageEl.style.cssText = `
+                position: fixed;
+                top: 2rem;
+                right: 2rem;
+                background: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                border-left: 4px solid ${type === 'info' ? '#6366f1' : '#16a34a'};
+                z-index: 1001;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            messageEl.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>${type === 'info' ? 'ℹ️' : '✅'}</span>
+                    <span style="color: #1f2937; font-weight: 500;">${text}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(messageEl);
+            
+            setTimeout(() => {
+                if (messageEl.parentNode) {
+                    messageEl.parentNode.removeChild(messageEl);
+                }
+            }, 3000);
+        }
+        
+        // Add slideIn animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateX(100%); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html> 

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree - The Smith Family</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Explore the Smith family tree - now powered by cloud database technology.">
+    <!-- Supabase Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Our Family</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="family-tree.html">Family Tree</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <h1>Our Family Tree</h1>
+        <p>Explore our family connections, now powered by cloud technology! ☁️</p>
+
+        <!-- Loading State -->
+        <div id="loading-section" class="loading-container">
+            <div class="loading-spinner"></div>
+            <p>Loading family data from the cloud...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-section" class="error-container" style="display: none;">
+            <h2>⚠️ Connection Issue</h2>
+            <p id="error-message">Unable to load family data. Please check your internet connection.</p>
+            <button onclick="retryConnection()" class="primary-button">🔄 Try Again</button>
+        </div>
+
+        <!-- Main Controls -->
+        <div class="tree-controls" id="main-controls" style="display: none;">
+            <button onclick="addFamilyMember()" class="primary-button">➕ Add Family Member</button>
+            <button onclick="refreshData()" class="secondary-button">🔄 Refresh Data</button>
+            <button onclick="exportFamilyData()" class="secondary-button">💾 Export Data</button>
+            
+            <div class="cloud-status">
+                <span class="status-indicator" id="connection-status">🟢</span>
+                <span>Connected to Cloud Database</span>
+            </div>
+        </div>
+
+        <!-- Feature Highlights -->
+        <div class="feature-highlights" id="main-intro" style="display: none;">
+            <h2>🌳 Cloud-Powered Family Tree</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">☁️</div>
+                    <h3>Cloud Storage</h3>
+                    <p>Data stored securely in Supabase database</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Universal Access</h3>
+                    <p>Access from any device, anywhere</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-time</h3>
+                    <p>Changes appear instantly for all family members</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure</h3>
+                    <p>Professional-grade data protection</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Tree Display -->
+        <div class="family-tree" id="main-tree" style="display: none;">
+            <!-- Grandparents Generation -->
+            <div class="generation">
+                <div class="generation-title">👴👵 Grandparents</div>
+                <div class="generation-members" data-generation="grandparents">
+                    <!-- Members will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Parents Generation -->
+            <div class="generation">
+                <div class="generation-title">👨👩 Parents</div>
+                <div class="generation-members" data-generation="parents">
+                    <!-- Members will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Children Generation -->
+            <div class="generation">
+                <div class="generation-title">👧👦 Children</div>
+                <div class="generation-members" data-generation="children">
+                    <!-- Members will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Extended Family -->
+            <div class="generation">
+                <div class="generation-title">👥 Extended Family</div>
+                <div class="generation-members" data-generation="extended">
+                    <!-- Members will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Statistics -->
+        <div class="family-stats" id="main-stats" style="display: none;">
+            <h2>📊 Family Tree Statistics</h2>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-value" id="total-members">0</div>
+                    <div class="stat-label">Total Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="total-generations">0</div>
+                    <div class="stat-label">Active Generations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="cloud-members">0</div>
+                    <div class="stat-label">Cloud Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">☁️</div>
+                    <div class="stat-label">Powered by Cloud</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Member Modal -->
+        <div id="member-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="modal-title">Add Family Member</h2>
+                
+                <form id="member-form" onsubmit="saveFamilyMember(event)">
+                    <div class="form-group">
+                        <label for="member-name">Full Name:</label>
+                        <input type="text" id="member-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="member-relationship">Relationship:</label>
+                        <select id="member-relationship" required>
+                            <option value="">Select relationship...</option>
+                            <option value="Grandfather">Grandfather</option>
+                            <option value="Grandmother">Grandmother</option>
+                            <option value="Father">Father</option>
+                            <option value="Mother">Mother</option>
+                            <option value="Son">Son</option>
+                            <option value="Daughter">Daughter</option>
+                            <option value="Uncle">Uncle</option>
+                            <option value="Aunt">Aunt</option>
+                            <option value="Cousin">Cousin</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="member-generation">Generation:</label>
+                        <select id="member-generation" required>
+                            <option value="">Select generation...</option>
+                            <option value="grandparents">Grandparents</option>
+                            <option value="parents">Parents</option>
+                            <option value="children">Children</option>
+                            <option value="extended">Extended Family</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="member-details">Details:</label>
+                        <input type="text" id="member-details" placeholder="Born: 1975 | Occupation">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="member-description">Description:</label>
+                        <textarea id="member-description" rows="3" placeholder="Hobbies, interests, fun facts..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="primary-button">💾 Save to Cloud</button>
+                        <button type="button" onclick="closeModal()" class="secondary-button">❌ Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Message Display -->
+        <div id="message-display" class="message" style="display: none;">
+            <p id="message-text"></p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 The Smith Family. Made with ❤️ and cloud technology!</p>
+        <p><small>Family data powered by Supabase | <span id="last-updated">Last updated: Loading...</span></small></p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="family-tree-supabase.js"></script>
+</body>
+</html> 

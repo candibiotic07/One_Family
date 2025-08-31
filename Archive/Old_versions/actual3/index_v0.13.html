@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Website - Family Tree</title>
+    <link rel="stylesheet" href="style_v0.13.css">
+</head>
+<body>
+    <!-- Main Landing Page Container -->
+    <div class="container" id="landingPage">
+        <header>
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="header-nav">
+                <button class="btn-contact" onclick="openContactModal()">Contact Us</button>
+            </nav>
+        </header>
+        
+        <main class="hero-section">
+            <div class="hero-content">
+                <h1>Welcome</h1>
+                <h2>Family Website</h2>
+                <p>Create your own family website to share memories, connect with relatives, and showcase your family tree. Join our community and start building your digital family legacy today!</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-signup" onclick="openSignupModal()">Sign Up</button>
+                    <button class="btn-login" onclick="openLoginModal()">Login</button>
+                </div>
+            </div>
+            
+            <!-- Decorative elements -->
+            <div class="hero-decoration">
+                <div class="decoration-circle circle-1"></div>
+                <div class="decoration-circle circle-2"></div>
+                <div class="decoration-circle circle-3"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Modal (Hidden by default) -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back!</h2>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Login</button>
+                
+                <p class="switch-form">
+                    Don't have an account? 
+                    <a href="#" onclick="switchToSignup()">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal (Hidden by default) -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join Our Family!</h2>
+                <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            </div>
+            <form class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name:</label>
+                    <input type="text" id="signupName" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password:</label>
+                    <input type="password" id="signupPassword" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Sign Up</button>
+                
+                <p class="switch-form">
+                    Already have an account? 
+                    <a href="#" onclick="switchToLogin()">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Home Page (Hidden by default, shows after login) -->
+    <div class="page" id="homePage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('recommendationsPage')">Recommendations</a>
+                <a href="#" onclick="showPage('familyTreePage')">Family Tree</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </nav>
+        </header>
+        
+        <main class="home-content">
+            <div class="welcome-section">
+                <h1>Welcome to Your Family Website!</h1>
+                <p id="userWelcome">Hello! Start exploring your family website.</p>
+                
+                <div class="family-content">
+                    <div class="family-intro">
+                        <h2>Building Connections, Sharing Memories</h2>
+                        <p>Family is where life begins and love never ends. This website is your digital space to celebrate the bonds that make us who we are, preserve precious memories, and stay connected across generations.</p>
+                    </div>
+                    
+                    <div class="family-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">💝</div>
+                            <h3>Cherished Memories</h3>
+                            <p>Every family has a story worth telling. From childhood adventures to milestone celebrations, our shared experiences create the tapestry of our family legacy.</p>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🏡</div>
+                            <h3>Home & Heritage</h3>
+                            <p>Home isn't just a place—it's where our hearts belong. Discover the traditions, values, and stories that have shaped our family through the years.</p>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🌟</div>
+                            <h3>Growing Together</h3>
+                            <p>As we grow and change, our family bond remains constant. This space celebrates both our individual journeys and our collective strength.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="family-quote">
+                        <blockquote>
+                            "Family isn't always blood. It's the people in your life who want you in theirs; the ones who accept you for who you are."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Recommendations Page (New in V0.11) -->
+    <div class="page" id="recommendationsPage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('recommendationsPage')" class="active">Recommendations</a>
+                <a href="#" onclick="showPage('familyTreePage')">Family Tree</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </nav>
+        </header>
+        
+        <main class="recommendations-content">
+            <div class="recommendations-header">
+                <h1>Family Recommendations</h1>
+                <p>Discover our favorite places and trusted services - recommendations from our family to yours!</p>
+                <button class="btn-add-recommendation" onclick="openAddRecommendationModal()">+ Add Recommendation</button>
+            </div>
+            
+            <div class="recommendations-categories">
+                <div class="category-filters">
+                    <button class="filter-btn active" onclick="filterRecommendations('all')">All</button>
+                    <button class="filter-btn" onclick="filterRecommendations('restaurants')">🍽️ Restaurants</button>
+                    <button class="filter-btn" onclick="filterRecommendations('education')">🎓 Education</button>
+                    <button class="filter-btn" onclick="filterRecommendations('healthcare')">🏥 Healthcare</button>
+                    <button class="filter-btn" onclick="filterRecommendations('services')">🛠️ Services</button>
+                    <button class="filter-btn" onclick="filterRecommendations('entertainment')">🎪 Entertainment</button>
+                </div>
+            </div>
+            
+            <div class="recommendations-grid" id="recommendationsGrid">
+                <!-- Sample recommendations will be loaded here -->
+            </div>
+            
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <h3>No Recommendations Yet</h3>
+                <p>Be the first to add a recommendation for your family and visitors!</p>
+                <button class="btn-primary" onclick="openAddRecommendationModal()">Add First Recommendation</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Family Tree Page (New in V0.13) -->
+    <div class="page" id="familyTreePage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('recommendationsPage')">Recommendations</a>
+                <a href="#" onclick="showPage('familyTreePage')" class="active">Family Tree</a>
+                <a href="#" onclick="showPage('aboutPage')">About Us</a>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </nav>
+        </header>
+        
+        <main class="family-tree-content">
+            <div class="tree-header">
+                <h1>The Vance & Roth Family Tree</h1>
+                <p>Explore our family history and connections through generations</p>
+            </div>
+            
+            <div class="tree-legend">
+                <h3>Gender Legend</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #45b7d1; border-color: #45b7d1;"></div>
+                        <span>Male</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #ff82ab; border-color: #ff82ab;"></div>
+                        <span>Female</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #95a5a6; border-color: #95a5a6;"></div>
+                        <span>Other</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tree-container">
+                <div class="tree-viewport">
+                    <div class="tree-canvas">
+                        <div class="tree">
+                            <!-- Family tree will be dynamically generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- About Us Page (Updated from V0.12) -->
+    <div class="page" id="aboutPage" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <span>FAMILY WEBSITE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showPage('homePage')">Home</a>
+                <a href="#" onclick="showPage('recommendationsPage')">Recommendations</a>
+                <a href="#" onclick="showPage('familyTreePage')">Family Tree</a>
+                <a href="#" onclick="showPage('aboutPage')" class="active">About Us</a>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </nav>
+        </header>
+        
+        <main class="about-content">
+            <div class="about-header">
+                <h1>About Our Family</h1>
+                <p>Get to know the people behind this website and the story that brings us together!</p>
+            </div>
+            
+            <div class="family-story-section">
+                <div class="story-content">
+                    <h2>Our Family Story</h2>
+                    <div class="story-text" id="familyStoryText">
+                        <p>Every family has a unique story to tell. This is ours...</p>
+                        <p>Welcome to our family website! We are a close-knit family who believes in the power of connection, love, and shared experiences. Our journey together has been filled with countless memories, traditions that span generations, and values that guide us every day.</p>
+                        <p>Through this website, we want to share our story with you, connect with relatives near and far, and preserve our family legacy for future generations. Whether you're a family member, friend, or visitor, we're glad you're here to be part of our digital family space.</p>
+                    </div>
+                    <button class="btn-edit" onclick="editFamilyStory()" id="editStoryBtn">✏️ Edit Story</button>
+                </div>
+            </div>
+            
+            <div class="family-gallery-section">
+                <div class="gallery-header">
+                    <div>
+                        <h2>Family Gallery</h2>
+                        <p>Our cherished moments captured in photos</p>
+                    </div>
+                    <button class="btn-upload" onclick="openImageUploadModal()">📸 Add Photos</button>
+                </div>
+                
+                <div class="image-gallery" id="familyGallery">
+                    <!-- Sample family images -->
+                    <div class="gallery-item sample-image">
+                        <img src="images/family-sample1.jpg" alt="Family Photo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZjhmOWZhIi8+CjxwYXRoIGQ9Ik0xNTAgNzVjLTEzLjgwNyAwLTI1IDExLjE5My0yNSAyNXMxMS4xOTMgMjUgMjUgMjVzMjUtMTEuMTkzIDI1LTI1cy0xMS4xOTMtMjUtMjUtMjV6bTAgNDBjLTguMjg0IDAtMTUtNi43MTYtMTUtMTVzNi43MTYtMTUgMTUtMTVzMTUgNi43MTYgMTUgMTVzLTYuNzE2IDE1LTE1IDE1eiIgZmlsbD0iIzcxNzE3MSIvPgo8cGF0aCBkPSJNMjI1IDUwSDF2MTAwaDIyNFY1MHptLTEwIDEwdjgwSDExVjYwaDIwNHoiIGZpbGw9IiM3MTcxNzEiLz4KPHRleHQgeD0iMTUwIiB5PSIxNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzcxNzE3MSI+RmFtaWx5IFBob3RvPC90ZXh0Pgo8L3N2Zz4K'">
+                        <div class="image-overlay">
+                            <span class="image-caption">Family Vacation 2023</span>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item sample-image">
+                        <img src="images/family-sample2.jpg" alt="Family Photo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZjhmOWZhIi8+CjxwYXRoIGQ9Ik0xNTAgNzVjLTEzLjgwNyAwLTI1IDExLjE5My0yNSAyNXMxMS4xOTMgMjUgMjUgMjVzMjUtMTEuMTkzIDI1LTI1cy0xMS4xOTMtMjUtMjUtMjV6bTAgNDBjLTguMjg0IDAtMTUtNi43MTYtMTUtMTVzNi43MTYtMTUgMTUtMTVzMTUgNi43MTYgMTUgMTVzLTYuNzE2IDE1LTE1IDE1eiIgZmlsbD0iIzcxNzE3MSIvPgo8cGF0aCBkPSJNMjI1IDUwSDF2MTAwaDIyNFY1MHptLTEwIDEwdjgwSDExVjYwaDIwNHoiIGZpbGw9IiM3MTcxNzEiLz4KPHRleHQgeD0iMTUwIiB5PSIxNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzcxNzE3MSI+SG9saWRheSBDZWxlYnJhdGlvbjwvdGV4dD4KPHN2Zz4K'">
+                        <div class="image-overlay">
+                            <span class="image-caption">Holiday Celebration</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-empty" id="galleryEmpty" style="display: none;">
+                    <div class="empty-icon">📷</div>
+                    <h3>No Family Photos Yet</h3>
+                    <p>Start building your family gallery by uploading your first photo!</p>
+                    <button class="btn-primary" onclick="openImageUploadModal()">Upload First Photo</button>
+                </div>
+            </div>
+            
+            <div class="family-values-section">
+                <h2>Our Family Values</h2>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-icon">❤️</div>
+                        <h3>Love & Support</h3>
+                        <p>We believe in unconditional love and supporting each other through life's ups and downs.</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">🤝</div>
+                        <h3>Respect & Understanding</h3>
+                        <p>We treat each other with respect and strive to understand different perspectives.</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">🎯</div>
+                        <h3>Growth & Learning</h3>
+                        <p>We encourage personal growth and lifelong learning in all family members.</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">🎉</div>
+                        <h3>Joy & Celebration</h3>
+                        <p>We find joy in the little moments and celebrate each other's achievements.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Image Upload Modal -->
+    <div class="modal" id="imageUploadModal">
+        <div class="modal-content image-upload-modal">
+            <div class="modal-header">
+                <h2>Add Family Photos</h2>
+                <span class="close" onclick="closeModal('imageUploadModal')">&times;</span>
+            </div>
+            <div class="upload-form">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📸</div>
+                    <h3>Drag & Drop Photos Here</h3>
+                    <p>or click to select files</p>
+                    <input type="file" id="imageInput" multiple accept="image/*" style="display: none;">
+                    <button class="btn-select" onclick="document.getElementById('imageInput').click()">Select Photos</button>
+                </div>
+                
+                <div class="upload-preview" id="uploadPreview" style="display: none;">
+                    <h3>Photos to Upload:</h3>
+                    <div class="preview-grid" id="previewGrid"></div>
+                    <div class="upload-actions">
+                        <button class="btn-cancel" onclick="clearImageSelection()">Cancel</button>
+                        <button class="btn-upload-final" onclick="uploadImages()">Upload Photos</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Story Modal -->
+    <div class="modal" id="editStoryModal">
+        <div class="modal-content edit-story-modal">
+            <div class="modal-header">
+                <h2>Edit Family Story</h2>
+                <span class="close" onclick="closeModal('editStoryModal')">&times;</span>
+            </div>
+            <div class="story-form">
+                <div class="form-group">
+                    <label for="storyTitle">Story Title:</label>
+                    <input type="text" id="storyTitle" placeholder="e.g., Our Family Journey" value="Our Family Story">
+                </div>
+                <div class="form-group">
+                    <label for="storyContent">Your Family Story:</label>
+                    <textarea id="storyContent" rows="8" placeholder="Tell your family's unique story..."></textarea>
+                </div>
+                <div class="story-actions">
+                    <button class="btn-cancel" onclick="closeModal('editStoryModal')">Cancel</button>
+                    <button class="btn-save" onclick="saveFamilyStory()">Save Story</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Recommendation Modal -->
+    <div class="modal" id="addRecommendationModal">
+        <div class="modal-content recommendation-modal">
+            <div class="modal-header">
+                <h2>Add New Recommendation</h2>
+                <span class="close" onclick="closeModal('addRecommendationModal')">&times;</span>
+            </div>
+            <form class="recommendation-form" id="recommendationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recName">Name/Title:</label>
+                        <input type="text" id="recName" name="name" placeholder="e.g., Mario's Italian Restaurant" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recCategory">Category:</label>
+                        <select id="recCategory" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="restaurants">🍽️ Restaurants</option>
+                            <option value="education">🎓 Education</option>
+                            <option value="healthcare">🏥 Healthcare</option>
+                            <option value="services">🛠️ Services</option>
+                            <option value="entertainment">🎪 Entertainment</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recRating">Rating:</label>
+                        <select id="recRating" name="rating" required>
+                            <option value="">Rate it</option>
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                            <option value="3">⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Fair</option>
+                            <option value="1">⭐ Poor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recLocation">Location:</label>
+                        <input type="text" id="recLocation" name="location" placeholder="e.g., 123 Main St, City" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recDescription">Description:</label>
+                    <textarea id="recDescription" name="description" rows="4" placeholder="Tell us why you recommend this place..." required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recContact">Contact Info (optional):</label>
+                        <input type="text" id="recContact" name="contact" placeholder="Phone number or website">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recPrice">Price Range (optional):</label>
+                        <select id="recPrice" name="price">
+                            <option value="">Select Price Range</option>
+                            <option value="$">$ Budget-friendly</option>
+                            <option value="$$">$$ Moderate</option>
+                            <option value="$$$">$$$ Expensive</option>
+                            <option value="$$$$">$$$$ Very Expensive</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">Add Recommendation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Us Modal -->
+    <div id="contactModal" class="modal contact-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Contact Our Family</h3>
+                <span class="close" onclick="closeContactModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <p>family@example.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📞 Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Address</h4>
+                        <p>123 Family Street<br>Hometown, State 12345</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>🌐 Social Media</h4>
+                        <p>@familyname on all platforms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for functionality -->
+    <script src="script_v0.13.js"></script>
+</body>
+</html> 

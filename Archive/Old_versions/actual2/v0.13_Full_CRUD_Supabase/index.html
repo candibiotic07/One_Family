@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Course - Learn Programming</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Welcome to our comprehensive coding course - learn programming from scratch with hands-on projects and step-by-step guidance.">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="modern-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-text">CODING COURSE</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Course</a></li>
+                <li><a href="gallery.html" class="nav-link">Projects</a></li>
+                <li><a href="family-tree.html" class="nav-link">Lessons</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-cta">Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to Coding Course</h1>
+                <h2 class="hero-subtitle">Learn Programming Step by Step</h2>
+                <p class="hero-description">
+                    Welcome to our comprehensive coding course! Learn to build real projects from scratch, master programming concepts, and advance your career in technology through hands-on learning.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showWelcomeMessage()">Login</button>
+                    <button class="btn-secondary" onclick="showFamilyStats()">Sign Up</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>About Our Course</h3>
+                    <p>Learn about the comprehensive programming curriculum</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Projects</h3>
+                    <p>Build real-world applications and portfolio projects</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Lessons</h3>
+                    <p>Step-by-step coding lessons and tutorials</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Contact</h3>
+                    <p>Get help and support from instructors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section class="interactive-section">
+        <div class="container">
+            <h2 class="section-title">Course Features</h2>
+            <div class="interactive-buttons">
+                <button class="interactive-btn" onclick="showWelcomeMessage()">👋 Welcome Message</button>
+                <button class="interactive-btn" onclick="showFamilyStats()">📊 Course Stats</button>
+                <button class="interactive-btn" onclick="showRandomFact()">💡 Coding Tip</button>
+                <button class="interactive-btn" onclick="toggleTheme()">🌙 Toggle Theme</button>
+            </div>
+            
+            <div id="message-display" class="message-box" style="display: none;">
+                <p id="message-text"></p>
+            </div>
+            
+            <div id="stats-display" class="stats-container" style="display: none;">
+                <div class="stat-item">
+                    <div class="stat-value" id="family-count">12</div>
+                    <div class="stat-label">Course Modules</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="visit-count">0</div>
+                    <div class="stat-label">Students Enrolled</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="days-since">50</div>
+                    <div class="stat-label">Hours of Content</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section">
+        <div class="container">
+            <h2 class="section-title">Course Updates</h2>
+            <div class="news-grid">
+                <div class="news-item">
+                    <div class="news-date">December 2024</div>
+                    <h3>New JavaScript Module</h3>
+                    <p>We've added advanced JavaScript concepts including async/await and modern ES6+ features!</p>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">November 2024</div>
+                    <h3>React Projects Added</h3>
+                    <p>New hands-on React projects are now available for intermediate students!</p>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">October 2024</div>
+                    <h3>Course Launch</h3>
+                    <p>Our comprehensive coding course is now live! Start your programming journey today.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="modern-footer">
+        <div class="container">
+            <p>&copy; 2024 Coding Course. Learn to code step by step!</p>
+            <p class="footer-sample">#sample</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html> 
